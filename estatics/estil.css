@@ -120,6 +120,12 @@ dialog{border:0;border-radius:5px;padding:1.2rem;color:inherit;box-shadow:0 1rem
 .mot3 .m-state,.mot3 .m-reset{position:absolute;top:.7rem;font-size:.86rem;color:var(--tinta)}
 .m-state{left:.8rem;padding:.3rem 0;pointer-events:none}
 .mot3 .m-reset{right:.7rem;background:#ffffffd9;z-index:1}
+.mot3 .m-full{position:absolute;bottom:.7rem;right:.7rem;display:grid;place-items:center;width:40px;height:40px;padding:0;background:#ffffffd9}
+.mot3.m-expanded{position:fixed;inset:0;z-index:1000}
+body:has(.mot3.m-expanded){overflow:hidden}
+.mot3:is(:fullscreen,.m-expanded){grid-template-rows:minmax(230px,1fr);background:white;padding:.75rem;gap:.6rem;overflow:auto}
+.mot3:is(:fullscreen,.m-expanded) .m-view{height:auto}
+.mot3:is(:fullscreen,.m-expanded) small{display:none}
 .m-tools,.m-slide{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .mot3 :is(button,select){border:1px solid #879799;border-radius:4px;padding:.42rem .65rem;background:white;color:var(--tinta);font:600 .94rem/1.35 var(--text);cursor:pointer;max-width:100%}
 .mot3 button:hover{border-color:var(--u);box-shadow:0 0 0 1px var(--u)}

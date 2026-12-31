@@ -22,7 +22,11 @@ export function munta(root, { crea, parts, amaga, terra: yTerra = -1.735, alçad
   }
   root.innerHTML = `
   <div class="mot3">
-    <div class="m-view"><span class="m-state"></span><button class="m-reset">Restableix la vista</button></div>
+    <div class="m-view"><span class="m-state"></span><button class="m-reset">Restableix la vista</button>
+      <button type="button" class="m-full">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>
+      </button>
+    </div>
     <div class="m-tools">
       <button class="m-run">▶ Engega</button>
       <label>Velocitat <select class="m-speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
@@ -37,6 +41,32 @@ export function munta(root, { crea, parts, amaga, terra: yTerra = -1.735, alçad
   </div>`;
   const el = name => root.querySelector('.m-'+name);
   const view=el('view'), slide=root.querySelector('input'), select=el('select'), info=el('info');
+  const sim=root.querySelector('.mot3'), full=el('full');
+  function actualitzaPantalla() {
+    const activa=document.fullscreenElement===sim || sim.classList.contains('m-expanded');
+    full.title=activa?'Surt de la pantalla completa':'Pantalla completa';
+    full.setAttribute('aria-label',full.title);
+    full.querySelector('path').setAttribute('d',activa
+      ? 'M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5'
+      : 'M8 3H3v5m18 0V3h-5M3 16v5h5m8 0h5v-5');
+  }
+  sim.addEventListener('fullscreenchange',actualitzaPantalla);
+  actualitzaPantalla();
+  full.onclick=async()=>{
+    if(document.fullscreenElement===sim) return document.exitFullscreen();
+    if(document.fullscreenEnabled && !sim.classList.contains('m-expanded')) {
+      try { await sim.requestFullscreen(); return; }
+      catch { /* Si el navegador ho impedeix, ocupem la finestra. */ }
+    }
+    sim.classList.toggle('m-expanded');
+    actualitzaPantalla();
+  };
+  sim.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && sim.classList.contains('m-expanded')) {
+      sim.classList.remove('m-expanded');
+      actualitzaPantalla();
+    }
+  });
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(33,1,.05,180);
   const canvas=renderer.domElement;
   canvas.setAttribute('aria-label',alt+'. També pots seleccionar peces amb el menú.');
