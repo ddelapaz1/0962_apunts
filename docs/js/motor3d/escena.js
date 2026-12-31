@@ -33,7 +33,7 @@ export function munta(root, { crea, parts, amaga, terra: yTerra = -1.735, alçad
     <label class="m-slide">Especejament <input type="range" min="0" max="100" value="0"><output>0 %</output></label>
     <div class="m-tools"><select class="m-select" aria-label="Selecciona una peça"><option value="">Tria una peça…</option></select><button class="m-quiz">Autoavaluació</button></div>
     <div class="m-info" role="status"></div>
-    <small>Arrossega per girar i fes servir la roda o dos dits per apropar. Gir a velocitat reduïda. <a href="../simuladors/${nomSim}.html" target="_blank" rel="noopener">Obre en una pestanya nova ↗</a></small>
+    <small>Arrossega amb un dit per girar la vista i amb dos per desplaçar-la. Separa o ajunta els dits o fes servir la roda per ajustar el zoom. Gir a velocitat reduïda. <a href="../simuladors/${nomSim}.html" target="_blank" rel="noopener">Obre en una pestanya nova ↗</a></small>
   </div>`;
   const el = name => root.querySelector('.m-'+name);
   const view=el('view'), slide=root.querySelector('input'), select=el('select'), info=el('info');
@@ -43,7 +43,7 @@ export function munta(root, { crea, parts, amaga, terra: yTerra = -1.735, alçad
   view.append(canvas);
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));
   const controls=new T.OrbitControls(camera,canvas);
-  controls.enablePan=false;
+  // OrbitControls: un dit gira la vista i dos permeten desplaçar-la i fer zoom.
   controls.minDistance=2; controls.maxDistance=220;
   // Il·luminació d’estudi: reflexos de caixes de llum, una llum principal amb ombra i una de contra
   renderer.toneMapping=T.NeutralToneMapping; renderer.toneMappingExposure=1.02;
@@ -63,10 +63,13 @@ export function munta(root, { crea, parts, amaga, terra: yTerra = -1.735, alçad
   const draw=()=>renderer.render(scene,camera);
   controls.addEventListener('change',draw);
   function fit(reset=false) {
-    zoom=reset ? 1 : camera.position.length()/base;
+    zoom=reset ? 1 : controls.getDistance()/base;
     base=Math.max(alçada+exploded,(6.9+15.2*exploded)/camera.aspect)/.51;
-    if(reset) camera.position.set(-.42,.24,1);
-    camera.position.setLength(Math.max(2,Math.min(220,base*zoom)));
+    if(reset) {
+      controls.target.set(0,0,0);
+      camera.position.set(-.42,.24,1);
+    } else camera.position.sub(controls.target);
+    camera.position.setLength(Math.max(2,Math.min(220,base*zoom))).add(controls.target);
     controls.update(); draw();
   }
   function resize() {
@@ -155,9 +158,12 @@ export function munta(root, { crea, parts, amaga, terra: yTerra = -1.735, alçad
   el('quiz').onclick=()=>quiz(!questions);
   const ray=new T.Raycaster();
   let point;
-  canvas.addEventListener('pointerdown',e=>{point=[e.clientX,e.clientY]});
+  canvas.addEventListener('pointerdown',e=>{point=e.isPrimary && e.button===0 ? e : null});
+  canvas.addEventListener('pointercancel',()=>{point=null});
   canvas.addEventListener('pointerup',e=>{
-    if(!point||Math.hypot(e.clientX-point[0],e.clientY-point[1])>5)return;
+    const start=point;
+    point=null;
+    if(start?.pointerId!==e.pointerId||Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>5)return;
     const rect=canvas.getBoundingClientRect();
     ray.setFromCamera(new T.Vector2(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),camera);
     const id=ray.intersectObjects(groups.filter(m=>m.visible),true)[0]?.object.parent.userData.part;
