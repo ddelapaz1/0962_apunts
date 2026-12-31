@@ -111,3 +111,23 @@ dialog{border:0;border-radius:5px;padding:1.2rem;color:inherit;box-shadow:0 1rem
 
 [hidden]{display:none!important}
 @media(max-width:620px){.sim svg text{font-size:20px}.sim .sim-simbols text{font-size:18px}.ona svg text{font-size:25px}.visor img{min-width:56rem;max-width:none}}
+
+/* Motor 3D */
+.mot3{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;font-size:1rem}
+.m-view{position:relative;height:clamp(290px,44vw,490px);background:radial-gradient(ellipse at 42% 42%,#344b60,#101e2c);border-radius:5px;overflow:hidden}
+.m-view canvas{display:block;width:100%;height:100%;cursor:grab}
+.m-view canvas:active{cursor:grabbing}
+.mot3 .m-state,.mot3 .m-reset{position:absolute;top:.7rem;font-size:.86rem;color:white}
+.m-state{left:.8rem;padding:.3rem 0;pointer-events:none}
+.mot3 .m-reset{right:.7rem;background:#162d40;border-color:#7893aa;z-index:1}
+.m-tools,.m-slide{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.mot3 :is(button,select){border:1px solid #879799;border-radius:4px;padding:.42rem .65rem;background:white;color:var(--tinta);font:600 .94rem/1.35 var(--text);cursor:pointer;max-width:100%}
+.mot3 button:hover{border-color:var(--u);box-shadow:0 0 0 1px var(--u)}
+.mot3 button[aria-pressed=true]{background:#e2eef9;border-color:var(--u);color:#144f82}
+.mot3 .m-run{color:white;background:#196736;border-color:#196736;min-width:7rem}
+.mot3 :disabled{opacity:.52;cursor:default}
+.m-slide input{flex:1;min-width:4rem;accent-color:var(--u)}
+.m-slide output{min-width:3.5rem;text-align:right;font-variant-numeric:tabular-nums}
+.m-info{border-left:4px solid var(--u);padding:.65rem .9rem;background:var(--fons)}
+.mot3 small{color:var(--suau);line-height:1.4}
+@media print{[data-sim=motor3d]{display:none}}

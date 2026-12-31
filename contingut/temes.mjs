@@ -28,6 +28,7 @@ export const sims = {
   defecte: ['Defecte a terra en un esquema TT', 'Provoca un defecte, varia les terres i comprova si el diferencial protegeix.', '1.10'],
   camp: ['Camp giratori', 'Tres corrents desfasats 120° creen un camp que gira. Inverteix dues fases o canvia els pols.', '2.3'],
   trafo: ['Transformador', 'Ajusta les espires i la càrrega i segueix tensions, corrents i rendiment.', '2.5'],
+  motor3d: ['Motor asíncron trifàsic en 3D', 'Gira el model, separa les peces i observa què es mou quan el motor funciona.', '2.2'],
   motor: ['Corba parell-velocitat', 'Canvia la freqüència, els pols i la càrrega i troba el punt de treball.', '2.6'],
   termic: ['Escalfament d’un motor', 'Compara servei continu i intermitent amb la constant de temps.', '2.8'],
   arrencada: ['Comparació d’arrencades', 'Directa, estrella-triangle, arrencador suau i variador amb la mateixa càrrega.', '2.10'],
