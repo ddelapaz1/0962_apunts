@@ -130,4 +130,4 @@ dialog{border:0;border-radius:5px;padding:1.2rem;color:inherit;box-shadow:0 1rem
 .m-slide output{min-width:3.5rem;text-align:right;font-variant-numeric:tabular-nums}
 .m-info{border-left:4px solid var(--u);padding:.65rem .9rem;background:var(--fons)}
 .mot3 small{color:var(--suau);line-height:1.4}
-@media print{[data-sim=motor3d]{display:none}}
+@media print{[data-sim$="3d"]{display:none}}

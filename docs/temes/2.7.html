@@ -45,6 +45,8 @@ T_e=k_t\Phi I_a</annotation></semantics></math></span><span class="katex-html" a
 
 <figure class="imatge esquema"><button type="button" class="zoom" aria-label="Amplia la figura"><img src="../fig/motor-cc.svg" width="900" height="430" loading="lazy" alt="Motor de corrent continu: imants, induït, col·lector de delgues i escombretes"></button></figure>
 
+<section class="sim" data-sim="escombretes3d"><header><h3>Motor de CC amb escombretes en 3D</h3><p>Observa el col·lector i les escombretes, separa les peces i inverteix la polaritat.</p></header><div class="sim-cos"><noscript>Cal JavaScript per fer servir el simulador.</noscript></div></section>
+
 <h2 id="2-7-2-tipus-d-excitacio-en-cc">2.7.2 Tipus d’excitació en CC<a class="ancora" href="#2-7-2-tipus-d-excitacio-en-cc" aria-label="Enllaç a aquest apartat">#</a></h2>
 <div class="taula"><table>
 <thead>
@@ -99,6 +101,28 @@ U=E+(R_a+R_f)I</annotation></semantics></math></span><span class="katex-html" ar
 <p><strong>Seguretat:</strong> un motor de CC sèrie no s’ha de fer funcionar en buit. En motors amb camp bobinat, una pèrdua d’excitació també pot provocar velocitats perilloses.</p>
 </blockquote>
 
+
+<h3 id="motor-universal">Motor universal<a class="ancora" href="#motor-universal" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>És un motor sèrie amb col·lector, preparat per funcionar tant amb corrent continu com amb corrent altern. Com que el mateix corrent passa per l’inductor i per l’induït, tots dos s’inverteixen alhora i el parell manté el sentit:</p>
+
+
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>e</mi></msub><mo>∝</mo><mi mathvariant="normal">Φ</mi><msub><mi>I</mi><mi>a</mi></msub><mo>∝</mo><msup><mi>I</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">T_e\propto\Phi I_a\propto I^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">Φ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+
+
+<p>En corrent altern el parell és pulsant, però sempre té el mateix signe. El nucli de l’estator ha de ser laminat per limitar els corrents de Foucault.</p>
+
+
+<ul>
+<li><strong>Avantatges:</strong> molta potència en poc pes, velocitat elevada i parell d’arrencada alt.</li>
+<li><strong>Inconvenients:</strong> desgast de les escombretes, soroll, guspires i velocitat molt dependent de la càrrega.</li>
+<li><strong>Aplicacions:</strong> trepants, amoladores, aspiradores i petits electrodomèstics.</li>
+</ul>
+
+
+<p>Per invertir el gir cal intercanviar les connexions de l’inductor o de l’induït, però no de tots dos.</p>
+
+
+<section class="sim" data-sim="universal3d"><header><h3>Motor universal en 3D</h3><p>Mira com és per dins i comprova per què gira igual amb corrent continu i amb corrent altern.</p></header><div class="sim-cos"><noscript>Cal JavaScript per fer servir el simulador.</noscript></div></section>
 
 <section class="exemple">
 <h2 id="exemple-resolt-3-motor-de-cc-shunt">Exemple resolt 3. Motor de CC shunt<a class="ancora" href="#exemple-resolt-3-motor-de-cc-shunt" aria-label="Enllaç a aquest apartat">#</a></h2>

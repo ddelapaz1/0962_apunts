@@ -35,9 +35,9 @@ Per veure-la abans de publicar: `python3 -m http.server -d docs`.
 
 Un apartat que comença per «Exemple» o «Exercici» surt emmarcat, i el que hi ha sota «Solució» queda plegat.
 
-## Motor 3D (tema 2.2)
+## Motors 3D (temes 2.2 i 2.7)
 
-La geometria i els materials es generen per codi a `estatics/js/motor3d/model.js`; l’escena i els controls són a `estatics/js/sims/motor3d.js`. `estatics/js/motor3d/three.js` és three.js r180 reduït amb `eines/three-motor3d.js` (l’ordre és al mateix fitxer).
+La geometria i els materials es generen per codi a `estatics/js/motor3d/`: `eines.js` (textures, materials i constructor de malles), `induit.js` (peces dels motors amb col·lector) i un fitxer per motor (`asincron.js`, `escombretes.js`, `universal.js`). `escena.js` té l’escena i els controls comuns; els textos de cada peça són a `estatics/js/sims/`. `three.js` és three.js r180 reduït amb `eines/three-motor3d.js` (l’ordre és al mateix fitxer).
 
 ## Models dels simuladors
 

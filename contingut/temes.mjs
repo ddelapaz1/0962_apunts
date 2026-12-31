@@ -30,6 +30,8 @@ export const sims = {
   trafo: ['Transformador', 'Ajusta les espires i la càrrega i segueix tensions, corrents i rendiment.', '2.5'],
   motor3d: ['Motor asíncron trifàsic en 3D', 'Gira el model, separa les peces i observa què es mou quan el motor funciona.', '2.2'],
   motor: ['Corba parell-velocitat', 'Canvia la freqüència, els pols i la càrrega i troba el punt de treball.', '2.6'],
+  escombretes3d: ['Motor de CC amb escombretes en 3D', 'Observa el col·lector i les escombretes, separa les peces i inverteix la polaritat.', '2.7'],
+  universal3d: ['Motor universal en 3D', 'Mira com és per dins i comprova per què gira igual amb corrent continu i amb corrent altern.', '2.7'],
   termic: ['Escalfament d’un motor', 'Compara servei continu i intermitent amb la constant de temps.', '2.8'],
   arrencada: ['Comparació d’arrencades', 'Directa, estrella-triangle, arrencador suau i variador amb la mateixa càrrega.', '2.10'],
 };
