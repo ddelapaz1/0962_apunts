@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0 Corrent continu | 0962 Sistemes de potència</title><meta name="description" content="Apunts, figures i simuladors: Corrent continu.">
+<link rel="icon" href="../fig/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../estil.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="../js/web.js"></script></head>
+<body class="tema" data-up="../"><a class="salta" href="#contingut">Ves al contingut</a>
+<header class="capcalera"><a class="marca" href="../index.html"><b>0962</b> Sistemes de potència</a>
+<nav aria-label="Principal"><a href="../index.html">Quadre</a><a href="../simuladors.html">Simuladors</a><a href="../formulari.html">Formulari</a></nav>
+<button type="button" class="cerca" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Cerca</span></button></header>
+<div class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="tres"><nav class="lateral" aria-label="Temes"><button type="button" class="boto obre-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Tots els temes</button><div class="arbre"><details open><summary>Punt de partida</summary><ul><li><a href="0.html" data-tema="0" aria-current="page"><b>0</b> Corrent continu</a></li></ul></details><details><summary>RA1. Paràmetres característics dels sistemes elèctrics</summary><ul><li><a href="1.1.html" data-tema="1.1"><b>1.1</b> Corrent altern</a></li><li><a href="1.2.html" data-tema="1.2"><b>1.2</b> Simbologia elèctrica</a></li><li><a href="1.3.html" data-tema="1.3"><b>1.3</b> Comportament dels receptors en corrent altern</a></li><li><a href="1.4.html" data-tema="1.4"><b>1.4</b> Paràmetres d’un circuit de corrent altern</a></li><li><a href="1.5.html" data-tema="1.5"><b>1.5</b> Distribució a tres i quatre fils</a></li><li><a href="1.6.html" data-tema="1.6"><b>1.6</b> Connexió de receptors trifàsics</a></li><li><a href="1.7.html" data-tema="1.7"><b>1.7</b> Mesures en circuits de corrent altern</a></li><li><a href="1.8.html" data-tema="1.8"><b>1.8</b> Harmònics: causes i efectes</a></li><li><a href="1.9.html" data-tema="1.9"><b>1.9</b> Càlcul de seccions</a></li><li><a href="1.10.html" data-tema="1.10"><b>1.10</b> Proteccions elèctriques</a></li></ul></details><details><summary>RA2. Funcionament de les màquines elèctriques</summary><ul><li><a href="2.1.html" data-tema="2.1"><b>2.1</b> Classificació de les màquines elèctriques</a></li><li><a href="2.2.html" data-tema="2.2"><b>2.2</b> Elements mecànics i elèctrics</a></li><li><a href="2.3.html" data-tema="2.3"><b>2.3</b> Magnituds elèctriques i mecàniques</a></li><li><a href="2.4.html" data-tema="2.4"><b>2.4</b> Alternador elèctric</a></li><li><a href="2.5.html" data-tema="2.5"><b>2.5</b> Transformador elèctric</a></li><li><a href="2.6.html" data-tema="2.6"><b>2.6</b> Motors elèctrics</a></li><li><a href="2.7.html" data-tema="2.7"><b>2.7</b> Tipus de motors</a></li><li><a href="2.8.html" data-tema="2.8"><b>2.8</b> Criteris de selecció de màquines</a></li><li><a href="2.9.html" data-tema="2.9"><b>2.9</b> Esquemes de connexió</a></li><li><a href="2.10.html" data-tema="2.10"><b>2.10</b> Sistemes d’arrencada</a></li><li><a href="2.11.html" data-tema="2.11"><b>2.11</b> Variació de velocitat</a></li><li><a href="2.12.html" data-tema="2.12"><b>2.12</b> Resum i autoavaluació</a></li></ul></details></div></nav>
+<main id="contingut" data-tema="0"><header class="titol"><p class="num">0</p><h1>Corrent continu</h1></header><article><h2 id="1-objectius">1. Objectius<a class="ancora" href="#1-objectius" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Aquests apunts presenten els conceptes necessaris per començar a analitzar circuits elèctrics de corrent continu. En acabar, hauràs de saber:</p>
+
+
+<ul>
+<li>Identificar les magnituds elèctriques bàsiques i les seves unitats.</li>
+<li>Aplicar la llei d’Ohm.</li>
+<li>Calcular la potència i l’energia elèctrica.</li>
+<li>Simplificar associacions de resistències en sèrie i en paral·lel.</li>
+<li>Calcular tensions i corrents en circuits resistius bàsics.</li>
+</ul>
+
+
+<h2 id="2-la-carrega-electrica">2. La càrrega elèctrica<a class="ancora" href="#2-la-carrega-electrica" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>La <strong>càrrega elèctrica</strong> és una propietat de la matèria que provoca interaccions elèctriques entre els cossos.</p>
+
+
+<p>Hi ha dos tipus de càrrega:</p>
+
+
+<ul>
+<li><strong>Positiva</strong>, com la dels protons.</li>
+<li><strong>Negativa</strong>, com la dels electrons.</li>
+</ul>
+
+
+<p>Les càrregues del mateix signe es repel·leixen i les de signe contrari s’atreuen.</p>
+
+
+<p>Un cos és elèctricament neutre quan les càrregues positives i negatives es compensen. Si guanya electrons, queda carregat negativament; si en perd, queda carregat positivament.</p>
+
+
+<p>La càrrega es representa habitualment amb <strong>Q</strong> i es mesura en <strong>coulombs (C)</strong>.</p>
+
+
+<p>La càrrega d’un electró és aproximadament:</p>
+
+
+<p class="formula"><strong>qₑ = −1,602 · 10⁻¹⁹ C</strong></p>
+
+
+<figure class="imatge esquema"><button type="button" class="zoom" aria-label="Amplia la figura"><img src="../fig/carrega.svg" width="960" height="330" loading="lazy" alt="Tres cossos: un de neutre amb quatre càrregues positives i quatre negatives, un de carregat negativament i un de carregat positivament"></button></figure>
+
+<h3 id="conductors-i-aillants">Conductors i aïllants<a class="ancora" href="#conductors-i-aillants" aria-label="Enllaç a aquest apartat">#</a></h3>
+<ul>
+<li>Els <strong>conductors</strong>, com el coure, disposen de càrregues que es poden desplaçar amb facilitat.</li>
+<li>Els <strong>aïllants</strong>, com el vidre o molts plàstics, dificulten molt aquest desplaçament.</li>
+</ul>
+
+
+<p>En els conductors metàl·lics, les càrregues que es desplacen són els electrons.</p>
+
+
+<h2 id="3-la-diferencia-de-potencial-o-tensio-electrica">3. La diferència de potencial o tensió elèctrica<a class="ancora" href="#3-la-diferencia-de-potencial-o-tensio-electrica" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>La <strong>diferència de potencial</strong> entre dos punts indica l’energia per unitat de càrrega associada al desplaçament de càrregues entre aquests punts. També s’anomena <strong>tensió elèctrica</strong>.</p>
+
+
+<p>Funciona com l’“impuls” o la pressió que obliga els electrons a moure’s a través d’un conductor per crear un corrent elèctric.</p>
+
+
+<p>La representarem amb <strong>V</strong> i la seva unitat és el <strong>volt (V)</strong>.</p>
+
+
+<p class="formula"><strong>V = E/Q</strong></p>
+
+
+<p>On:</p>
+
+
+<ul>
+<li><strong>V</strong> és la tensió, en volts.</li>
+<li><strong>E</strong> és l’energia transferida, en joules.</li>
+<li><strong>Q</strong> és la càrrega, en coulombs.</li>
+</ul>
+
+
+<p>Per tant:</p>
+
+
+<p class="formula"><strong>1 V = 1 J/C</strong></p>
+
+
+<p>Una font de 12 V pot aportar <strong>12 J d’energia per cada coulomb de càrrega</strong> que fa circular pel circuit.</p>
+
+
+<h3 id="idea-clau">Idea clau<a class="ancora" href="#idea-clau" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>La tensió sempre es defineix <strong>entre dos punts</strong>. Per exemple, podem parlar de la tensió entre els borns d’una pila o entre els extrems d’una resistència.</p>
+
+
+<p>Pot haver-hi tensió sense que circuli corrent: una pila desconnectada manté una tensió entre els seus borns.</p>
+
+
+<figure class="imatge  "><button type="button" class="zoom" aria-label="Amplia la imatge"><img src="../img/tensio.webp" width="1254" height="1254" loading="lazy" alt="Infografia de la diferència de potencial: V igual a E partit per Q i exemple d’una pila de 12 V"></button></figure>
+
+<h2 id="4-el-corrent-electric">4. El corrent elèctric<a class="ancora" href="#4-el-corrent-electric" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>El <strong>corrent elèctric</strong> és el moviment ordenat de càrregues elèctriques.</p>
+
+
+<p>La <strong>intensitat de corrent</strong> indica quina quantitat de càrrega travessa una secció d’un conductor per unitat de temps.</p>
+
+
+<p>Per a un corrent constant:</p>
+
+
+<p class="formula"><strong>I = Q/t</strong></p>
+
+
+<p>On:</p>
+
+
+<ul>
+<li><strong>I</strong> és la intensitat, en amperes.</li>
+<li><strong>Q</strong> és la càrrega, en coulombs.</li>
+<li><strong>t</strong> és el temps, en segons.</li>
+</ul>
+
+
+<p>La unitat d’intensitat és l’<strong>ampere (A)</strong>:</p>
+
+
+<p class="formula"><strong>1 A = 1 C/s</strong></p>
+
+
+<section class="exemple">
+<h3 id="exemple">Exemple<a class="ancora" href="#exemple" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Si per un conductor passen 6 C en 3 s:</p>
+
+
+<p class="formula"><strong>I = 6/3 = 2 A</strong></p>
+
+
+</section>
+<h3 id="sentit-del-corrent">Sentit del corrent<a class="ancora" href="#sentit-del-corrent" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Per conveni, el sentit del corrent en el circuit exterior d’una font és <strong>del born positiu al born negatiu</strong>.</p>
+
+
+<p>En un conductor metàl·lic, els electrons es desplacen en sentit contrari.</p>
+
+
+<h3 id="que-es-el-corrent-continu">Què és el corrent continu?<a class="ancora" href="#que-es-el-corrent-continu" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>En el <strong>corrent continu (CC)</strong>, el corrent manté el mateix sentit. En els circuits bàsics d’aquests apunts, considerarem també que les tensions i els corrents són constants en el temps.</p>
+
+
+<p>Per mantenir un corrent en un circuit resistiu cal una font de tensió i un <strong>camí conductor tancat</strong>.</p>
+
+
+<figure class="imatge  alta"><button type="button" class="zoom" aria-label="Amplia la imatge"><img src="../img/corrent.webp" width="1000" height="1500" loading="lazy" alt="Infografia del corrent elèctric: I igual a Q partit per t i sentit convencional del corrent"></button></figure>
+
+<h2 id="5-el-circuit-electric-i-els-seus-elements">5. El circuit elèctric i els seus elements<a class="ancora" href="#5-el-circuit-electric-i-els-seus-elements" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Un circuit elèctric és un conjunt d’elements connectats que poden formar un camí tancat per al corrent.</p>
+
+
+<div class="taula"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Funció</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Font o generador</td>
+<td>Aporta energia elèctrica</td>
+<td>Pila o font d’alimentació</td>
+</tr>
+<tr>
+<td>Conductors</td>
+<td>Connecten els elements i permeten el pas del corrent</td>
+<td>Cables</td>
+</tr>
+<tr>
+<td>Receptor</td>
+<td>Transforma l’energia elèctrica en altres formes d’energia</td>
+<td>Resistència, làmpada o motor</td>
+</tr>
+<tr>
+<td>Element de control</td>
+<td>Permet modificar el funcionament del circuit</td>
+<td>Interruptor</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="circuit-tancat">Circuit tancat<a class="ancora" href="#circuit-tancat" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Hi ha un camí complet per al corrent. Si la font aplica tensió a una resistència, hi circula corrent.</p>
+
+
+<h3 id="circuit-obert">Circuit obert<a class="ancora" href="#circuit-obert" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>El camí està interromput. En el model ideal:</p>
+
+
+<p class="formula"><strong>I = 0 A</strong></p>
+
+
+<p>Encara que no hi circuli corrent, pot haver-hi tensió entre els punts de la interrupció.</p>
+
+
+<h3 id="curtcircuit">Curtcircuit<a class="ancora" href="#curtcircuit" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Dos punts queden units per un camí de resistència molt petita. Si aquest camí connecta directament els borns d’una font, el corrent pot ser molt elevat.</p>
+
+
+<p>En un circuit real, aquest corrent queda limitat per la font, els conductors i les proteccions. No s’han de connectar directament els borns d’una pila o d’una font.</p>
+
+
+<h3 id="simbologia-normalitzada">Simbologia normalitzada<a class="ancora" href="#simbologia-normalitzada" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Norma IEC 60617 (UNE-EN 60617)</p>
+
+
+<p><a href="https://masterplc.com/simbologia-electrica/" target="_blank" rel="noopener">https://masterplc.com/simbologia-electrica/</a></p>
+
+
+<figure class="imatge alta"><button type="button" class="zoom" aria-label="Amplia la imatge"><img src="../img/circuit-electric.svg" width="1024" height="1536" loading="lazy" alt="Infografia del circuit elèctric: elements, circuit obert, circuit tancat i símbols"></button></figure>
+
+<h2 id="6-la-resistencia-electrica">6. La resistència elèctrica<a class="ancora" href="#6-la-resistencia-electrica" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>La <strong>resistència elèctrica</strong> expressa l’oposició d’un element al pas del corrent.</p>
+
+
+<p>Es representa amb <strong>R</strong> i es mesura en <strong>ohms (Ω)</strong>.</p>
+
+
+<p>Per a una mateixa tensió:</p>
+
+
+<ul>
+<li>Una resistència més gran deixa passar menys corrent.</li>
+<li>Una resistència més petita deixa passar més corrent.</li>
+</ul>
+
+
+<p>La resistència d’un conductor depèn del material, la longitud, la secció i la temperatura. Si mantenim el mateix material i la mateixa temperatura:</p>
+
+
+<ul>
+<li>Com més llarg és el conductor, més resistència té.</li>
+<li>Com més gran és la seva secció, menys resistència té.</li>
+</ul>
+
+
+<p>En aquests apunts considerarem resistències de valor constant i conductors ideals, amb resistència nul·la.</p>
+
+
+<figure class="imatge  alta"><button type="button" class="zoom" aria-label="Amplia la imatge"><img src="../img/resistencia.webp" width="1060" height="1500" loading="lazy" alt="Infografia de la resistència elèctrica i dels factors de què depèn"></button></figure>
+
+<h2 id="7-la-llei-d-ohm">7. La llei d’Ohm<a class="ancora" href="#7-la-llei-d-ohm" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>La <strong>llei d’Ohm</strong> relaciona la tensió, la intensitat i la resistència d’un element òhmic:</p>
+
+
+<p class="formula"><strong>V = I · R</strong></p>
+
+
+<p>Podem aïllar qualsevol de les tres magnituds:</p>
+
+
+<div class="taula"><table>
+<thead>
+<tr>
+<th>Magnitud que volem calcular</th>
+<th>Expressió</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tensió</td>
+<td>V = I · R</td>
+</tr>
+<tr>
+<td>Intensitat</td>
+<td>I = V/R</td>
+</tr>
+<tr>
+<td>Resistència</td>
+<td>R = V/I</td>
+</tr>
+</tbody></table>
+</div>
+<section class="exemple">
+<h3 id="exemple-b">Exemple<a class="ancora" href="#exemple-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Connectem una resistència de <strong>120 Ω</strong> a una font de <strong>24 V</strong>.</p>
+
+
+<p>La intensitat que hi circula és:</p>
+
+
+<p class="formula"><strong>I = V/R = 24/120 = 0,20 A = 200 mA</strong></p>
+
+
+<p>Si dupliquem la resistència i mantenim la mateixa tensió:</p>
+
+
+<p class="formula"><strong>I = 24/240 = 0,10 A</strong></p>
+
+
+<p>El corrent es redueix a la meitat.</p>
+
+
+</section>
+<h3 id="unitats-abans-de-calcular">Unitats abans de calcular<a class="ancora" href="#unitats-abans-de-calcular" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>És recomanable convertir les dades a volts, amperes i ohms abans de substituir-les a les fórmules:</p>
+
+
+<ul>
+<li><strong>1 kΩ = 1.000 Ω</strong></li>
+<li><strong>1 mA = 0,001 A</strong></li>
+<li><strong>250 mA = 0,25 A</strong></li>
+<li><strong>4,7 kΩ = 4.700 Ω</strong></li>
+</ul>
+
+
+<p>La llei d’Ohm amb resistència constant descriu els elements òhmics; no tots els components elèctrics es comporten així.</p>
+
+
+<figure class="imatge  "><button type="button" class="zoom" aria-label="Amplia la imatge"><img src="../img/llei-ohm.webp" width="1254" height="1254" loading="lazy" alt="Infografia de la llei d’Ohm amb el triangle V, I, R i les fórmules de potència"></button></figure>
+
+<section class="extern" data-src="https://ddelapaz1.github.io/circuits_cc_1/" data-alt="860"><div><h3>Circuits de corrent continu</h3><p>Practica amb circuits sèrie, paral·lel i mixtos.</p></div><p class="accions"><button type="button" class="boto obre">Obre el simulador aquí</button> <a href="https://ddelapaz1.github.io/circuits_cc_1/" target="_blank" rel="noopener">Obre’l en una pestanya nova</a></p></section>
+
+<h2 id="8-el-treball-i-l-energia-electrica">8. El treball i l’energia elèctrica<a class="ancora" href="#8-el-treball-i-l-energia-electrica" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Quan les càrregues es desplacen per una diferència de potencial, es pot transferir energia. El <strong>treball elèctric</strong> és una forma de transferència d’energia.</p>
+
+
+<p>Per a una tensió constant:</p>
+
+
+<p class="formula"><strong>E = V · Q</strong></p>
+
+
+<p>L’energia i el treball es mesuren en <strong>joules (J)</strong>. En aquests apunts utilitzarem <strong>E</strong> per representar l’energia transferida.</p>
+
+
+<p>Com que, per a un corrent constant, <strong>Q = I · t</strong>, també podem escriure:</p>
+
+
+<p class="formula"><strong>E = V · I · t</strong></p>
+
+
+<section class="exemple">
+<h3 id="exemple-b-b">Exemple<a class="ancora" href="#exemple-b-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Una font de 12 V fa circular una càrrega de 5 C pel circuit:</p>
+
+
+<p class="formula"><strong>E = 12 · 5 = 60 J</strong></p>
+
+
+<p>La font transfereix 60 J d’energia al circuit.</p>
+
+
+</section>
+<h3 id="transformacions-de-l-energia">Transformacions de l’energia<a class="ancora" href="#transformacions-de-l-energia" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Els receptors transformen l’energia elèctrica:</p>
+
+
+<ul>
+<li>Una resistència la transforma en calor.</li>
+<li>Un motor la transforma principalment en energia mecànica, amb una part en calor.</li>
+<li>Una làmpada la transforma en llum i calor.</li>
+</ul>
+
+
+<h2 id="9-la-potencia-electrica">9. La potència elèctrica<a class="ancora" href="#9-la-potencia-electrica" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>La <strong>potència elèctrica</strong> indica la rapidesa amb què es transfereix o es transforma l’energia.</p>
+
+
+<p>Per a una potència constant:</p>
+
+
+<p class="formula"><strong>P = E/t</strong></p>
+
+
+<p>La potència es representa amb <strong>P</strong> i es mesura en <strong>watts (W)</strong>:</p>
+
+
+<p class="formula"><strong>1 W = 1 J/s</strong></p>
+
+
+<p>En corrent continu:</p>
+
+
+<p class="formula"><strong>P = V · I</strong></p>
+
+
+<p>Per calcular la potència dissipada en una resistència, podem combinar aquesta expressió amb la llei d’Ohm:</p>
+
+
+<p class="formula"><strong>P = I² · R</strong></p>
+
+
+<p class="formula"><strong>P = V²/R</strong></p>
+
+
+<p>En aquestes fórmules, <strong>V</strong> és la tensió als borns de la resistència i <strong>I</strong> és el corrent que la travessa.</p>
+
+
+<section class="exemple">
+<h3 id="exemple-b-b-b">Exemple<a class="ancora" href="#exemple-b-b-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Una resistència de 120 Ω està connectada a 24 V. Ja hem calculat que hi circulen 0,20 A.</p>
+
+
+<p class="formula"><strong>P = V · I = 24 · 0,20 = 4,8 W</strong></p>
+
+
+<p>Això significa que transforma <strong>4,8 J d’energia elèctrica en calor cada segon</strong>.</p>
+
+
+</section>
+<h3 id="potencia-nominal-d-una-resistencia">Potència nominal d’una resistència<a class="ancora" href="#potencia-nominal-d-una-resistencia" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>La potència nominal indica la potència que una resistència pot dissipar de manera continuada en les condicions especificades pel fabricant.</p>
+
+
+<p>Una resistència de <strong>2 W</strong> no és adequada per dissipar <strong>4,8 W</strong>. Cal seleccionar-ne una que admeti aquesta dissipació amb el marge necessari.</p>
+
+
+<h3 id="diferencia-entre-potencia-i-energia">Diferència entre potència i energia<a class="ancora" href="#diferencia-entre-potencia-i-energia" aria-label="Enllaç a aquest apartat">#</a></h3>
+<ul>
+<li>La <strong>potència</strong> indica el ritme de transformació de l’energia.</li>
+<li>L’<strong>energia</strong> indica la quantitat total transformada durant un temps.</li>
+</ul>
+
+
+<p>Si la potència és constant:</p>
+
+
+<p class="formula"><strong>E = P · t</strong></p>
+
+
+<p>Un receptor de 60 W que funciona durant 2 h transforma:</p>
+
+
+<p class="formula"><strong>E = 60 · 2 = 120 Wh = 0,12 kWh</strong></p>
+
+
+<p>Equivalències:</p>
+
+
+<p class="formula"><strong>1 Wh = 3.600 J</strong></p>
+
+
+<p class="formula"><strong>1 kWh = 3.600.000 J</strong></p>
+
+
+<p>El <strong>kWh és una unitat d’energia</strong>, no de potència.</p>
+
+
+<h2 id="10-associacio-de-resistencies-en-serie">10. Associació de resistències en sèrie<a class="ancora" href="#10-associacio-de-resistencies-en-serie" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Dues o més resistències estan <strong>en sèrie</strong> quan estan connectades una darrere l’altra, sense derivacions entre elles.</p>
+
+
+<h3 id="propietats">Propietats<a class="ancora" href="#propietats" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p><strong>El corrent és el mateix en totes les resistències:</strong></p>
+
+
+<p class="formula"><strong>I = I₁ = I₂ = …</strong></p>
+
+
+<p><strong>La tensió total és la suma de les caigudes de tensió:</strong></p>
+
+
+<p class="formula"><strong>V = V₁ + V₂ + …</strong></p>
+
+
+<p><strong>La resistència equivalent és la suma de les resistències:</strong></p>
+
+
+<p class="formula"><strong>Rₑq = R₁ + R₂ + …</strong></p>
+
+
+<p>La resistència equivalent és la resistència única que, connectada a la mateixa font, consumeix el mateix corrent total que el conjunt.</p>
+
+
+<section class="exemple">
+<h3 id="exemple-resolt">Exemple resolt<a class="ancora" href="#exemple-resolt" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Connectem <strong>R₁ = 100 Ω</strong> i <strong>R₂ = 200 Ω</strong> en sèrie a una font de <strong>12 V</strong>.</p>
+
+
+<p><strong>1. Resistència equivalent</strong></p>
+
+
+<p>Rₑq = 100 + 200 = <strong>300 Ω</strong></p>
+
+
+<p><strong>2. Corrent del circuit</strong></p>
+
+
+<p>I = 12/300 = <strong>0,04 A = 40 mA</strong></p>
+
+
+<p>Aquest corrent travessa les dues resistències.</p>
+
+
+<p><strong>3. Tensió en cada resistència</strong></p>
+
+
+<p>V₁ = 0,04 · 100 = <strong>4 V</strong></p>
+
+
+<p>V₂ = 0,04 · 200 = <strong>8 V</strong></p>
+
+
+<p><strong>4. Comprovació</strong></p>
+
+
+<p>V₁ + V₂ = 4 + 8 = <strong>12 V</strong></p>
+
+
+</section>
+<h3 id="idea-clau-b">Idea clau<a class="ancora" href="#idea-clau-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>En sèrie, la resistència més gran presenta una caiguda de tensió més gran, perquè totes les resistències tenen el mateix corrent.</p>
+
+
+<h2 id="11-associacio-de-resistencies-en-parallel">11. Associació de resistències en paral·lel<a class="ancora" href="#11-associacio-de-resistencies-en-parallel" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Dues o més resistències estan <strong>en paral·lel</strong> quan els seus extrems estan connectats als mateixos dos nodes.</p>
+
+
+<p>Un <strong>node</strong> és un conjunt de punts units per conductors ideals i que, per tant, tenen el mateix potencial.</p>
+
+
+<h3 id="propietats-b">Propietats<a class="ancora" href="#propietats-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p><strong>La tensió és la mateixa en totes les resistències:</strong></p>
+
+
+<p class="formula"><strong>V = V₁ = V₂ = …</strong></p>
+
+
+<p><strong>El corrent total és la suma dels corrents de les branques:</strong></p>
+
+
+<p class="formula"><strong>I = I₁ + I₂ + …</strong></p>
+
+
+<p><strong>La resistència equivalent compleix:</strong></p>
+
+
+<p class="formula"><strong>1/Rₑq = 1/R₁ + 1/R₂ + …</strong></p>
+
+
+<p>Per a dues resistències:</p>
+
+
+<p class="formula"><strong>Rₑq = (R₁ · R₂)/(R₁ + R₂)</strong></p>
+
+
+<p>Amb resistències positives, la resistència equivalent és <strong>més petita que qualsevol de les resistències del conjunt</strong>.</p>
+
+
+<section class="exemple">
+<h3 id="exemple-resolt-b">Exemple resolt<a class="ancora" href="#exemple-resolt-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Connectem <strong>R₁ = 60 Ω</strong> i <strong>R₂ = 120 Ω</strong> en paral·lel a una font de <strong>12 V</strong>.</p>
+
+
+<p><strong>1. Tensió en cada resistència</strong></p>
+
+
+<p>V₁ = V₂ = <strong>12 V</strong></p>
+
+
+<p><strong>2. Corrent de cada branca</strong></p>
+
+
+<p>I₁ = 12/60 = <strong>0,20 A</strong></p>
+
+
+<p>I₂ = 12/120 = <strong>0,10 A</strong></p>
+
+
+<p><strong>3. Corrent total</strong></p>
+
+
+<p>I = 0,20 + 0,10 = <strong>0,30 A</strong></p>
+
+
+<p><strong>4. Resistència equivalent</strong></p>
+
+
+<p>Rₑq = (60 · 120)/(60 + 120) = <strong>40 Ω</strong></p>
+
+
+<p><strong>5. Comprovació</strong></p>
+
+
+<p>I = 12/40 = <strong>0,30 A</strong></p>
+
+
+</section>
+<h3 id="idea-clau-b-b">Idea clau<a class="ancora" href="#idea-clau-b-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>En paral·lel, la resistència més petita deixa passar més corrent, perquè totes les resistències tenen la mateixa tensió.</p>
+
+
+<h2 id="12-les-lleis-de-kirchhoff">12. Les lleis de Kirchhoff<a class="ancora" href="#12-les-lleis-de-kirchhoff" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Les lleis de Kirchhoff permeten analitzar circuits i comprovar els resultats.</p>
+
+
+<h3 id="12-1-llei-dels-corrents-o-llei-dels-nodes">12.1. Llei dels corrents o llei dels nodes<a class="ancora" href="#12-1-llei-dels-corrents-o-llei-dels-nodes" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>En un node, <strong>la suma dels corrents que hi entren és igual a la suma dels corrents que en surten</strong>.</p>
+
+
+<p>Aquesta llei expressa la conservació de la càrrega.</p>
+
+
+<p>Per exemple, si un corrent de 0,30 A es divideix en dues branques:</p>
+
+
+<p class="formula"><strong>0,30 A = 0,20 A + 0,10 A</strong></p>
+
+
+<h3 id="12-2-llei-de-les-tensions">12.2. Llei de les tensions<a class="ancora" href="#12-2-llei-de-les-tensions" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>En qualsevol recorregut tancat d’un circuit, <strong>la suma algebraica de les tensions és zero</strong>.</p>
+
+
+<p>Aquesta llei expressa la conservació de l’energia. Cal tenir en compte el signe de cada augment o caiguda de potencial.</p>
+
+
+<p>En un circuit amb una font de 12 V i dues caigudes de tensió de 4 V i 8 V:</p>
+
+
+<p class="formula"><strong>12 − 4 − 8 = 0</strong></p>
+
+
+<p>És a dir, la tensió aportada per la font és igual a la suma de les caigudes de tensió.</p>
+
+
+<h2 id="13-analisi-d-un-circuit-mixt">13. Anàlisi d’un circuit mixt<a class="ancora" href="#13-analisi-d-un-circuit-mixt" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Un circuit mixt combina resistències en sèrie i en paral·lel.</p>
+
+
+<p>Per resoldre un circuit que es pot simplificar mitjançant aquestes associacions:</p>
+
+
+<ol>
+<li>Identifica quines resistències estan en sèrie i quines estan en paral·lel.</li>
+<li>Calcula les resistències equivalents dels grups més simples.</li>
+<li>Repeteix la simplificació fins a obtenir la resistència equivalent total.</li>
+<li>Calcula el corrent total de la font.</li>
+<li>Torna al circuit original per trobar les tensions i els corrents de cada element.</li>
+<li>Comprova els resultats amb les lleis de Kirchhoff.</li>
+</ol>
+
+
+<section class="exemple">
+<h3 id="exemple-resolt-b-b">Exemple resolt<a class="ancora" href="#exemple-resolt-b-b" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>Una font de <strong>12 V</strong> alimenta una resistència <strong>R₁ = 100 Ω</strong> en sèrie amb un conjunt format per <strong>R₂ = 200 Ω</strong> i <strong>R₃ = 200 Ω</strong> en paral·lel.</p>
+
+
+<p><strong>1. Equivalent del paral·lel</strong></p>
+
+
+<p>R₂₃ = (200 · 200)/(200 + 200) = <strong>100 Ω</strong></p>
+
+
+<p><strong>2. Resistència equivalent total</strong></p>
+
+
+<p>Rₑq = R₁ + R₂₃ = 100 + 100 = <strong>200 Ω</strong></p>
+
+
+<p><strong>3. Corrent total</strong></p>
+
+
+<p>I = 12/200 = <strong>0,06 A = 60 mA</strong></p>
+
+
+<p>Aquest és també el corrent que circula per R₁.</p>
+
+
+<p><strong>4. Tensió en R₁</strong></p>
+
+
+<p>V₁ = 0,06 · 100 = <strong>6 V</strong></p>
+
+
+<p><strong>5. Tensió en el conjunt en paral·lel</strong></p>
+
+
+<p>V₂₃ = 12 − 6 = <strong>6 V</strong></p>
+
+
+<p>Per tant:</p>
+
+
+<p>V₂ = V₃ = <strong>6 V</strong></p>
+
+
+<p><strong>6. Corrent de cada branca</strong></p>
+
+
+<p>I₂ = 6/200 = <strong>0,03 A</strong></p>
+
+
+<p>I₃ = 6/200 = <strong>0,03 A</strong></p>
+
+
+<p><strong>7. Comprovació dels corrents</strong></p>
+
+
+<p>I₂ + I₃ = 0,03 + 0,03 = <strong>0,06 A</strong></p>
+
+
+<p><strong>8. Potència que dissipa cadascuna de les resistències</strong></p>
+
+
+<p>P₁ = V₁ · I₁ = 6 · 0,06 = <strong>0,36 W</strong></p>
+
+
+<p>P₂ = V₂ · I₂ = 6 · 0,03 = <strong>0,18 W</strong></p>
+
+
+<p>P₃ = V₃ · I₃ = 6 · 0,03 = <strong>0,18 W</strong></p>
+
+
+<p><strong>9. Comprovació de la potència</strong></p>
+
+
+<p>Potència subministrada per la font:</p>
+
+
+<p>Pfont = 12 · 0,06 = <strong>0,72 W</strong></p>
+
+
+<p>Potència total dissipada:</p>
+
+
+<p>P₁ + P₂ + P₃ = 0,36 + 0,18 + 0,18 = <strong>0,72 W</strong></p>
+
+
+<p>La potència subministrada per la font coincideix amb la potència total dissipada per les resistències.</p>
+
+
+</section>
+<h2 id="14-errors-habituals-que-cal-evitar">14. Errors habituals que cal evitar<a class="ancora" href="#14-errors-habituals-que-cal-evitar" aria-label="Enllaç a aquest apartat">#</a></h2>
+<ul>
+<li><strong>Confondre tensió i corrent:</strong> la tensió es defineix entre dos punts; el corrent circula a través d’un element.</li>
+<li><strong>Confondre energia i potència:</strong> l’energia es mesura en J o kWh; la potència, en W.</li>
+<li><strong>Sumar directament resistències en paral·lel:</strong> la suma directa només correspon a resistències en sèrie.</li>
+<li><strong>Aplicar la tensió de la font a totes les resistències:</strong> només és correcte si cadascuna està connectada directament entre els mateixos borns de la font.</li>
+<li><strong>Confondre el corrent total amb el d’una branca:</strong> en una derivació, el corrent es reparteix.</li>
+<li><strong>Oblidar les conversions d’unitats:</strong> abans de calcular, revisa especialment els mA i els kΩ.</li>
+<li><strong>Arrodonir massa aviat:</strong> conserva prou decimals durant els càlculs i arrodoneix al final.</li>
+</ul>
+
+
+<h2 id="15-resum-de-magnituds-i-formules">15. Resum de magnituds i fórmules<a class="ancora" href="#15-resum-de-magnituds-i-formules" aria-label="Enllaç a aquest apartat">#</a></h2>
+<div class="taula"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Símbol utilitzat</th>
+<th>Unitat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Càrrega elèctrica</td>
+<td>Q</td>
+<td>coulomb (C)</td>
+</tr>
+<tr>
+<td>Tensió elèctrica</td>
+<td>V</td>
+<td>volt (V)</td>
+</tr>
+<tr>
+<td>Intensitat de corrent</td>
+<td>I</td>
+<td>ampere (A)</td>
+</tr>
+<tr>
+<td>Resistència elèctrica</td>
+<td>R</td>
+<td>ohm (Ω)</td>
+</tr>
+<tr>
+<td>Potència elèctrica</td>
+<td>P</td>
+<td>watt (W)</td>
+</tr>
+<tr>
+<td>Energia o treball elèctric</td>
+<td>E</td>
+<td>joule (J)</td>
+</tr>
+<tr>
+<td>Temps</td>
+<td>t</td>
+<td>segon (s)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="taula"><table>
+<thead>
+<tr>
+<th>Relació</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Intensitat constant</td>
+<td>I = Q/t</td>
+</tr>
+<tr>
+<td>Llei d’Ohm</td>
+<td>V = I · R</td>
+</tr>
+<tr>
+<td>Potència en corrent continu</td>
+<td>P = V · I</td>
+</tr>
+<tr>
+<td>Potència dissipada en una resistència</td>
+<td>P = I² · R = V²/R</td>
+</tr>
+<tr>
+<td>Energia amb potència constant</td>
+<td>E = P · t</td>
+</tr>
+<tr>
+<td>Energia transferida amb tensió constant</td>
+<td>E = V · Q</td>
+</tr>
+<tr>
+<td>Resistències en sèrie</td>
+<td>Rₑq = R₁ + R₂ + …</td>
+</tr>
+<tr>
+<td>Resistències en paral·lel</td>
+<td>1/Rₑq = 1/R₁ + 1/R₂ + …</td>
+</tr>
+<tr>
+<td>Dues resistències en paral·lel</td>
+<td>Rₑq = (R₁ · R₂)/(R₁ + R₂)</td>
+</tr>
+</tbody></table>
+</div></article><section class="test" id="comprova-t"><h2>Comprova què en saps</h2><fieldset data-ok="4"><legend>1. Una resistència de 46 Ω es connecta a 230 V. Quin corrent hi circula?</legend><button type="button" data-i="0" data-r="Has restat els valors; cal dividir-los.">184 A</button><button type="button" data-i="1" data-r="Has dividit R entre V.">0,2 A</button><button type="button" data-i="2" data-r="És la meitat del resultat de V/R.">2,5 A</button><button type="button" data-i="3" data-r="És el doble del resultat de V/R.">10 A</button><button type="button" data-i="4" data-r="I = V/R = 230/46.">5 A</button><p class="retorn" aria-live="polite"></p></fieldset><fieldset data-ok="4"><legend>2. Dues resistències de 6 Ω i 3 Ω estan en paral·lel. Quina és la resistència equivalent?</legend><button type="button" data-i="0" data-r="És la suma, vàlida per a una associació en sèrie.">9 Ω</button><button type="button" data-i="1" data-r="És 1/6 + 1/3: falta fer-ne la inversa.">0,5 Ω</button><button type="button" data-i="2" data-r="És només el producte: falta dividir per la suma.">18 Ω</button><button type="button" data-i="3" data-r="És la mitjana; no serveix per al paral·lel.">4,5 Ω</button><button type="button" data-i="4" data-r="(6·3)/(6+3) = 2 Ω, més petita que la menor.">2 Ω</button><p class="retorn" aria-live="polite"></p></fieldset><fieldset data-ok="3"><legend>3. Un interruptor obert interromp un circuit alimentat amb una pila de 12 V. Què mesura un voltímetre entre els contactes de l’interruptor?</legend><button type="button" data-i="0" data-r="Pot haver-hi tensió sense corrent.">0 V, perquè no hi circula cap corrent</button><button type="button" data-i="1" data-r="Sense corrent, la resistència del receptor no hi influeix.">Un valor que depèn de la resistència</button><button type="button" data-i="2" data-r="La tensió no es reparteix entre contactes: es mesura entre tots dos.">6 V, la meitat a cada un dels contactes</button><button type="button" data-i="3" data-r="Sense corrent no hi ha caiguda a la resta del circuit i tota la tensió queda a l’interruptor.">12 V, encara que no hi circuli corrent</button><button type="button" data-i="4" data-r="Això passaria amb l’interruptor tancat.">0 V, perquè els contactes són de coure</button><p class="retorn" aria-live="polite"></p></fieldset><p class="nota" aria-live="polite"></p></section>
+<section class="tanca"><button type="button" class="boto fet" aria-pressed="false">Marca el tema com a fet</button><p>Si el marques, el seu interruptor queda pujat al quadre.</p></section>
+<nav class="veins" aria-label="Tema anterior i següent"><span></span><a href="1.1.html" rel="next"><small>Següent</small>1.1 Corrent altern</a></nav></main>
+<nav class="sumari" aria-label="En aquest tema"><p>En aquest tema</p><ol><li><a href="#1-objectius">1. Objectius</a></li><li><a href="#2-la-carrega-electrica">2. La càrrega elèctrica</a></li><li><a href="#3-la-diferencia-de-potencial-o-tensio-electrica">3. La diferència de potencial o tensió elèctrica</a></li><li><a href="#4-el-corrent-electric">4. El corrent elèctric</a></li><li><a href="#5-el-circuit-electric-i-els-seus-elements">5. El circuit elèctric i els seus elements</a></li><li><a href="#6-la-resistencia-electrica">6. La resistència elèctrica</a></li><li><a href="#7-la-llei-d-ohm">7. La llei d’Ohm</a></li><li><a href="#8-el-treball-i-l-energia-electrica">8. El treball i l’energia elèctrica</a></li><li><a href="#9-la-potencia-electrica">9. La potència elèctrica</a></li><li><a href="#10-associacio-de-resistencies-en-serie">10. Associació de resistències en sèrie</a></li><li><a href="#11-associacio-de-resistencies-en-parallel">11. Associació de resistències en paral·lel</a></li><li><a href="#12-les-lleis-de-kirchhoff">12. Les lleis de Kirchhoff</a></li><li><a href="#13-analisi-d-un-circuit-mixt">13. Anàlisi d’un circuit mixt</a></li><li><a href="#14-errors-habituals-que-cal-evitar">14. Errors habituals que cal evitar</a></li><li><a href="#15-resum-de-magnituds-i-formules">15. Resum de magnituds i fórmules</a></li><li><a href="#comprova-t">Comprova què en saps</a></li></ol></nav></div>
+<footer class="peu"><p>Apunts del mòdul 0962 Sistemes de potència, CFGS d’Automatització i robòtica industrial.</p><p>Material didàctic. Cap simulador substitueix la normativa vigent ni les dades del fabricant.</p></footer>
+<dialog class="cercador" aria-label="Cerca als apunts"><form method="dialog"><input type="search" placeholder="Per exemple: neutre, lliscament, THD" aria-label="Text a cercar" autocomplete="off"><button class="boto">Tanca</button></form><ol></ol></dialog>
+<dialog class="visor" aria-label="Imatge ampliada"><form method="dialog"><button class="boto">Tanca</button></form><div></div></dialog>
+</body></html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.2 Elements mecànics i elèctrics | 0962 Sistemes de potència</title><meta name="description" content="Apunts, figures i simuladors: Elements mecànics i elèctrics.">
+<link rel="icon" href="../fig/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../estil.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="../js/web.js"></script></head>
+<body class="tema" data-up="../"><a class="salta" href="#contingut">Ves al contingut</a>
+<header class="capcalera"><a class="marca" href="../index.html"><b>0962</b> Sistemes de potència</a>
+<nav aria-label="Principal"><a href="../index.html">Quadre</a><a href="../simuladors.html">Simuladors</a><a href="../formulari.html">Formulari</a></nav>
+<button type="button" class="cerca" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Cerca</span></button></header>
+<div class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="tres"><nav class="lateral" aria-label="Temes"><button type="button" class="boto obre-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Tots els temes</button><div class="arbre"><details><summary>Punt de partida</summary><ul><li><a href="0.html" data-tema="0"><b>0</b> Corrent continu</a></li></ul></details><details><summary>RA1. Paràmetres característics dels sistemes elèctrics</summary><ul><li><a href="1.1.html" data-tema="1.1"><b>1.1</b> Corrent altern</a></li><li><a href="1.2.html" data-tema="1.2"><b>1.2</b> Simbologia elèctrica</a></li><li><a href="1.3.html" data-tema="1.3"><b>1.3</b> Comportament dels receptors en corrent altern</a></li><li><a href="1.4.html" data-tema="1.4"><b>1.4</b> Paràmetres d’un circuit de corrent altern</a></li><li><a href="1.5.html" data-tema="1.5"><b>1.5</b> Distribució a tres i quatre fils</a></li><li><a href="1.6.html" data-tema="1.6"><b>1.6</b> Connexió de receptors trifàsics</a></li><li><a href="1.7.html" data-tema="1.7"><b>1.7</b> Mesures en circuits de corrent altern</a></li><li><a href="1.8.html" data-tema="1.8"><b>1.8</b> Harmònics: causes i efectes</a></li><li><a href="1.9.html" data-tema="1.9"><b>1.9</b> Càlcul de seccions</a></li><li><a href="1.10.html" data-tema="1.10"><b>1.10</b> Proteccions elèctriques</a></li></ul></details><details open><summary>RA2. Funcionament de les màquines elèctriques</summary><ul><li><a href="2.1.html" data-tema="2.1"><b>2.1</b> Classificació de les màquines elèctriques</a></li><li><a href="2.2.html" data-tema="2.2" aria-current="page"><b>2.2</b> Elements mecànics i elèctrics</a></li><li><a href="2.3.html" data-tema="2.3"><b>2.3</b> Magnituds elèctriques i mecàniques</a></li><li><a href="2.4.html" data-tema="2.4"><b>2.4</b> Alternador elèctric</a></li><li><a href="2.5.html" data-tema="2.5"><b>2.5</b> Transformador elèctric</a></li><li><a href="2.6.html" data-tema="2.6"><b>2.6</b> Motors elèctrics</a></li><li><a href="2.7.html" data-tema="2.7"><b>2.7</b> Tipus de motors</a></li><li><a href="2.8.html" data-tema="2.8"><b>2.8</b> Criteris de selecció de màquines</a></li><li><a href="2.9.html" data-tema="2.9"><b>2.9</b> Esquemes de connexió</a></li><li><a href="2.10.html" data-tema="2.10"><b>2.10</b> Sistemes d’arrencada</a></li><li><a href="2.11.html" data-tema="2.11"><b>2.11</b> Variació de velocitat</a></li><li><a href="2.12.html" data-tema="2.12"><b>2.12</b> Resum i autoavaluació</a></li></ul></details></div></nav>
+<main id="contingut" data-tema="2.2"><header class="titol"><p class="num">2.2</p><h1>Elements mecànics i elèctrics</h1></header><article><h2 id="2-2-1-elements-principals-d-una-maquina-rotativa">2.2.1 Elements principals d’una màquina rotativa<a class="ancora" href="#2-2-1-elements-principals-d-una-maquina-rotativa" aria-label="Enllaç a aquest apartat">#</a></h2>
+<div class="taula"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Funció</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Estator</td>
+<td>Part fixa; allotja el circuit magnètic i, habitualment, un o diversos bobinatges</td>
+</tr>
+<tr>
+<td>Rotor</td>
+<td>Part giratòria que transmet o rep el moviment</td>
+</tr>
+<tr>
+<td>Entreferro</td>
+<td>Espai entre estator i rotor que permet el gir i forma part del circuit magnètic</td>
+</tr>
+<tr>
+<td>Nucli magnètic</td>
+<td>Guia el flux magnètic; quan el flux varia, s’utilitzen habitualment xapes aïllades entre si per reduir corrents de Foucault</td>
+</tr>
+<tr>
+<td>Bobinatges</td>
+<td>Conductors distribuïts en espires i bobines; creen camps o hi experimenten tensions induïdes</td>
+</tr>
+<tr>
+<td>Eix</td>
+<td>Transmet el parell entre la màquina i la càrrega</td>
+</tr>
+<tr>
+<td>Rodaments</td>
+<td>Sostenen i guien l’eix amb baixa fricció</td>
+</tr>
+<tr>
+<td>Carcassa i tapes</td>
+<td>Protegeixen i sostenen el conjunt; també intervenen en la dissipació tèrmica</td>
+</tr>
+<tr>
+<td>Ventilador i aletes</td>
+<td>Faciliten la refrigeració</td>
+</tr>
+<tr>
+<td>Caixa de borns</td>
+<td>Permet connectar els bobinatges a l’alimentació segons l’esquema previst</td>
+</tr>
+<tr>
+<td>Aïllaments</td>
+<td>Separen conductors, fases i parts metàl·liques</td>
+</tr>
+<tr>
+<td>Sensors, quan n’hi ha</td>
+<td>Mesuren temperatura, posició o velocitat</td>
+</tr>
+</tbody></table>
+</div>
+<figure class="imatge esquema"><button type="button" class="zoom" aria-label="Amplia la figura"><img src="../fig/motor-seccio.svg" width="1000" height="540" loading="lazy" alt="Secció d’un motor d’inducció: carcassa, estator, bobinatge, entreferro, rotor de gàbia, eix, rodaments i ventilador"></button></figure>
+
+<h2 id="2-2-2-inductor-i-induit">2.2.2 Inductor i induït<a class="ancora" href="#2-2-2-inductor-i-induit" aria-label="Enllaç a aquest apartat">#</a></h2>
+<ul>
+<li><strong>Inductor:</strong> part que crea el camp magnètic principal.</li>
+<li><strong>Induït:</strong> part en què s’indueix una força electromotriu.</li>
+</ul>
+
+
+<p>No s’han de confondre amb estator i rotor:</p>
+
+
+<ul>
+<li>en una màquina de CC clàssica, l’inductor és a l’estator i l’induït al rotor;</li>
+<li>en un alternador síncron convencional, el camp és al rotor i la tensió de sortida s’obté a l’estator;</li>
+<li>en un transformador parlem principalment de <strong>primari</strong> i <strong>secundari</strong>.</li>
+</ul>
+
+
+<blockquote>
+<p><strong>Idea clau:</strong> «estator/rotor» descriu la posició mecànica; «inductor/induït» descriu la funció electromagnètica.</p>
+</blockquote>
+
+
+<h2 id="2-2-3-escombretes-collector-i-anells">2.2.3 Escombretes, col·lector i anells<a class="ancora" href="#2-2-3-escombretes-collector-i-anells" aria-label="Enllaç a aquest apartat">#</a></h2>
+<div class="taula"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Escombretes</td>
+<td>Contactes lliscants, habitualment de grafit, entre una part fixa i una part giratòria</td>
+</tr>
+<tr>
+<td>Col·lector de delgues</td>
+<td>Conjunt de segments conductors aïllats entre si; efectua la commutació mecànica en les màquines de CC</td>
+</tr>
+<tr>
+<td>Anells lliscants</td>
+<td>Anells continus que donen accés elèctric a bobinatges del rotor; no fan la commutació pròpia del col·lector</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les escombretes i els contactes lliscants són punts de desgast. Un motor d’inducció de gàbia no necessita aquest sistema per alimentar el rotor.</p>
+
+
+<h2 id="2-2-4-com-s-organitza-un-bobinatge">2.2.4 Com s’organitza un bobinatge?<a class="ancora" href="#2-2-4-com-s-organitza-un-bobinatge" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Una bobina està formada per espires. Els seus costats actius s’allotgen a les ranures del nucli, mentre que els caps de bobina tanquen les espires fora de les ranures.</p>
+
+
+<p>Es diferencien:</p>
+
+
+<ul>
+<li>bobinatges <strong>concèntrics</strong> i <strong>imbricats</strong>;</li>
+<li>disposicions d’una capa o amb dos costats de bobina a la mateixa ranura;</li>
+<li>grups de bobines connectats per formar els pols i les fases.</li>
+</ul>
+
+
+<p>La distribució de les bobines determina el nombre de pols i la forma del camp magnètic. En un sistema trifàsic, les fases estan separades <strong>120° elèctrics</strong>; això no equival sempre a 120° mecànics.</p>
+
+
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>θ</mi><mi>e</mi></msub><mo>=</mo><mi>p</mi><mtext> </mtext><msub><mi>θ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\theta_e=p\,\theta_m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+
+
+<p>On <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> és el nombre de parells de pols.</p>
+</article><section class="test" id="comprova-t"><h2>Comprova què en saps</h2><fieldset data-ok="2"><legend>1. Per què es fa el nucli amb xapes aïllades?</legend><button type="button" data-i="0" data-r="El nucli no forma part del bobinatge.">Per reduir la resistència del coure</button><button type="button" data-i="1" data-r="L’entreferro és necessari perquè el rotor giri.">Per eliminar l’entreferro</button><button type="button" data-i="2" data-r="Les xapes tallen el camí d’aquests corrents.">Per reduir els corrents de Foucault</button><button type="button" data-i="3" data-r="Els rodaments són independents del nucli.">Per facilitar el gir dels rodaments</button><button type="button" data-i="4" data-r="No és cap objectiu del disseny.">Per augmentar el pes de l’estator</button><p class="retorn" aria-live="polite"></p></fieldset><fieldset data-ok="3"><legend>2. En un alternador síncron convencional, on és l’induït?</legend><button type="button" data-i="0" data-r="Al rotor hi ha el camp inductor.">Al rotor</button><button type="button" data-i="1" data-r="Protegeix i sosté el conjunt.">A la carcassa</button><button type="button" data-i="2" data-r="És l’espai entre estator i rotor.">A l’entreferro</button><button type="button" data-i="3" data-r="S’hi indueixen les tensions de sortida.">A l’estator</button><button type="button" data-i="4" data-r="Només donen accés al bobinatge del rotor.">Als anells</button><p class="retorn" aria-live="polite"></p></fieldset><fieldset data-ok="3"><legend>3. Quina peça fa la commutació mecànica en un motor de CC?</legend><button type="button" data-i="0" data-r="És continu: connecta, però no commuta.">L’anell lliscant</button><button type="button" data-i="1" data-r="Guia l’eix.">El rodament</button><button type="button" data-i="2" data-r="Refrigera el motor.">El ventilador</button><button type="button" data-i="3" data-r="Les delgues inverteixen el corrent de les bobines.">El col·lector</button><button type="button" data-i="4" data-r="Forma part del circuit magnètic.">L’entreferro</button><p class="retorn" aria-live="polite"></p></fieldset><p class="nota" aria-live="polite"></p></section>
+<section class="tanca"><button type="button" class="boto fet" aria-pressed="false">Marca el tema com a fet</button><p>Si el marques, el seu interruptor queda pujat al quadre.</p></section>
+<nav class="veins" aria-label="Tema anterior i següent"><a href="2.1.html" rel="prev"><small>Anterior</small>2.1 Classificació de les màquines elèctriques</a><a href="2.3.html" rel="next"><small>Següent</small>2.3 Magnituds elèctriques i mecàniques</a></nav></main>
+<nav class="sumari" aria-label="En aquest tema"><p>En aquest tema</p><ol><li><a href="#2-2-1-elements-principals-d-una-maquina-rotativa">2.2.1 Elements principals d’una màquina rotativa</a></li><li><a href="#2-2-2-inductor-i-induit">2.2.2 Inductor i induït</a></li><li><a href="#2-2-3-escombretes-collector-i-anells">2.2.3 Escombretes, col·lector i anells</a></li><li><a href="#2-2-4-com-s-organitza-un-bobinatge">2.2.4 Com s’organitza un bobinatge?</a></li><li><a href="#comprova-t">Comprova què en saps</a></li></ol></nav></div>
+<footer class="peu"><p>Apunts del mòdul 0962 Sistemes de potència, CFGS d’Automatització i robòtica industrial.</p><p>Material didàctic. Cap simulador substitueix la normativa vigent ni les dades del fabricant.</p></footer>
+<dialog class="cercador" aria-label="Cerca als apunts"><form method="dialog"><input type="search" placeholder="Per exemple: neutre, lliscament, THD" aria-label="Text a cercar" autocomplete="off"><button class="boto">Tanca</button></form><ol></ol></dialog>
+<dialog class="visor" aria-label="Imatge ampliada"><form method="dialog"><button class="boto">Tanca</button></form><div></div></dialog>
+</body></html>

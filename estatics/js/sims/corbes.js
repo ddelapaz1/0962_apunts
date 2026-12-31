@@ -1,0 +1,18 @@
+import { C, f, rang, tria, lectures, missatge, dues, controls, grafica, s, set, linia, txt } from './lib.js';
+export const lim = { B: [3, 5], C: [5, 10], D: [10, 20] };
+// Banda tèrmica ajustada als punts de la UNE-EN 60898-1: 1,13·In no dispara, 1,45·In dispara en < 1 h, 2,55·In entre 1 i 60 s.
+export const tmin = r => r <= 1.13 ? Infinity : 4.57 * Math.log(r * r / (r * r - 1.2769)), tmax = r => r <= 1.45 ? Infinity : Math.min(3600, 153.4 * Math.log(r * r / (r * r - 2.1025)));
+export function banda(r, c) { const [a, b] = lim[c]; return { lo: r >= a ? .001 : tmin(r), hi: r >= b ? .02 : r >= 1.45 ? tmax(r) : Infinity, zona: r >= b ? 'mag' : r >= a ? 'dubte' : r > 1.45 ? 'ter' : r > 1.13 ? 'marge' : 'no' }; }
+const tt = t => t >= 60 ? f(t / 60, t > 600 ? 0 : 1) + ' min' : t >= 1 ? f(t, t < 10 ? 1 : 0) + ' s' : f(t * 1000, 0) + ' ms';
+export default function (root) {
+  const l = Math.log10, g = grafica({ h: 430, x: [0, 2], y: [-3, 4], xt: [1, 2, 3, 5, 10, 20, 50, 100].map(l), yt: [-3, -2, -1, 0, 1, 2, 3, 4], fx: v => f(10 ** v, 0), fy: v => ['1 ms', '10 ms', '0,1 s', '1 s', '10 s', '100 s', '1000 s', '10⁴ s'][v + 3], xl: 'I / In', yl: 'temps', label: 'Corba de disparament temps-corrent', m: [32, 18, 48, 66], base: false });
+  const area = s('path', { fill: '#1565b033', stroke: C.n, 'stroke-width': 2 }); g.dades.append(area); const li = linia(0, g.Y(-3), 0, g.Y(4), { stroke: C.i, 'stroke-width': 3 }), ti = txt(0, g.Y(4) + 16, '', { 'font-weight': 700, style: `fill:${C.i}` }); g.sobre.append(li, ti);
+  const c = tria('Corba', [['B', 'B'], ['C', 'C'], ['D', 'D']], 'C', p), n = tria('Calibre In', [['10', '10 A'], ['16', '16 A'], ['20', '20 A'], ['25', '25 A'], ['32', '32 A']], '16', p), I = rang('Corrent del circuit', 1, 3.2, .005, l(25), v => f(10 ** v, 10 ** v < 100 ? 1 : 0) + ' A', p), L = lectures('Múltiple de In', 'Tret magnètic', 'Temps de disparament'), m = missatge();
+  root.append(dues(g.v, controls(c, n, I)), L.node, m.node);
+  function p() {
+    const [a, b] = lim[c.v], P = (r, t) => `${g.X(l(r)).toFixed(1)} ${g.Y(l(t)).toFixed(1)}`, lo = [P(1.13, 1e4)], hi = []; for (let e = l(1.1301); e <= l(a); e += .004) lo.push(P(10 ** e, Math.min(1e4, tmin(10 ** e)))); lo.push(P(a, tmin(a)), P(a, .001)); for (let e = l(1.4501); e <= l(b); e += .004) hi.push(P(10 ** e, 10 ** e < 1.46 ? 1e4 : tmax(10 ** e))); hi.push(P(b, tmax(b)), P(b, .02), P(100, .02), P(100, .001));
+    area.setAttribute('d', 'M' + lo.join('L') + 'L' + hi.reverse().join('L') + 'Z'); const A = 10 ** I.v, r = A / +n.v, x = g.X(Math.max(0, Math.min(2, l(r)))); set(li, { x1: x, x2: x }); set(ti, { x: x + (r > 25 ? -8 : 8), 'text-anchor': r > 25 ? 'end' : 'start' }); ti.textContent = f(r, 1) + ' · In';
+    const q = banda(r, c.v); L.set(f(r, 2) + ' · In', `${a * n.v} a ${b * n.v} A`, q.zona === 'no' ? 'no dispara' : q.zona === 'marge' ? 'pot no disparar' : q.zona === 'mag' ? '< 20 ms' : q.zona === 'dubte' ? `< ${tt(q.hi)}` : `${tt(q.lo)} a ${tt(q.hi)}`);
+    const M = { no: ['El corrent és dins del que l’aparell ha de suportar: no dispara. Si el circuit treballa per sobre de In durant hores, cal revisar-ne el dimensionament.', 'be'], marge: ['Zona entre 1,13 i 1,45 · In: l’aparell pot disparar o no. El cable ha d’aguantar aquesta sobrecàrrega.', ''], ter: ['Sobrecàrrega: actua el bimetall. Com més corrent, menys tarda.', ''], dubte: [`Zona d’incertesa: la part magnètica pot actuar a l’instant o deixar-ho al bimetall. Per assegurar el tret, el curtcircuit mínim ha de superar ${b * n.v} A.`, 'mal'], mag: ['Curtcircuit: actua la bobina magnètica i el tall és gairebé instantani.', 'be'] }[q.zona]; m.set(...M);
+  } p();
+}

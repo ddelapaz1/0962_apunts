@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mòdul i fase · Laboratori de sinusoides</title>
+<style>
+:root{color-scheme:light;--ink:#172d43;--muted:#516579;--blue:#175cd3;--orange:#b84b05;--grid:#dce5ee;--green:#117461}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1320px;margin:auto;padding:32px 30px}header{margin-bottom:24px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.04em;margin:8px 0}p{line-height:1.55;margin:8px 0;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 18px}.metric{background:white;border:1px solid var(--grid);border-radius:16px;padding:17px 22px}.metric span{display:block;font-size:14px;color:var(--muted)}.metric strong{display:block;font-size:clamp(23px,3vw,34px);font-variant-numeric:tabular-nums;margin:5px 0}.metric small{font-size:14px;color:var(--muted)}.stage{background:white;border:1px solid var(--grid);border-radius:20px;overflow:hidden}svg{display:block;width:100%;font-family:inherit}svg text{fill:var(--muted);font-size:14px}svg .heading{font-size:19px;font-weight:700;fill:var(--ink)}svg .axis{stroke:#8a9bad;stroke-width:1.4}svg .grid{stroke:var(--grid);stroke-width:1}svg .wave{fill:none;stroke:var(--blue);stroke-width:3.5}svg .link{fill:none;stroke:var(--orange);stroke-width:2;stroke-dasharray:7 6}#tip{cursor:grab;touch-action:none}#tip:active{cursor:grabbing}#circleHit{cursor:crosshair;touch-action:none}.legend{display:flex;flex-wrap:wrap;gap:12px 25px;padding:0 25px 20px;font-size:14px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:8px}.swatch{width:24px;height:3px;background:var(--blue)}.swatch.orange{background:transparent;border-top:2px dashed var(--orange)}.controls{margin-top:18px;background:#fff;border:1px solid var(--grid);border-radius:16px;padding:22px 24px}.control-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}label{font-weight:700}#phaseLabel{font-variant-numeric:tabular-nums;color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue);height:40px;cursor:pointer;margin:10px 0 0}.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}button{font:inherit;font-size:15px;font-weight:650;background:#f4f7fb;color:var(--ink);border:1px solid #ccd8e5;border-radius:9px;padding:10px 16px;min-height:44px;cursor:pointer}button:hover{background:#e6eef9}button[aria-pressed=true]{background:#175cd3;color:#fff;border-color:#175cd3}button:focus-visible,input:focus-visible{outline:3px solid #b84b05;outline-offset:4px}.note{padding:16px 4px 0;font-size:15px}.note b{color:var(--ink)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:600px){main{padding:20px 12px}.metrics{gap:8px}.metric{padding:13px 10px}.metric span,.metric small{font-size:12px}.metric strong{font-size:22px}.controls{padding:18px 16px}.legend{padding:0 18px 18px;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Sistemes de potència · Laboratori visual</div><h1>Una volta, una sinusoide.</h1><p>Arrossega la punta de la fletxa o mou el control de fase. La seva longitud sempre és 1.</p></header>
+<section class="metrics" aria-label="Valors del senyal">
+<div class="metric"><span>Mòdul / amplitud</span><strong>1</strong><small>Constant</small></div>
+<div class="metric"><span>Fase θ</span><strong id="degrees">45°</strong><small id="radians">π/4 rad ≈ 0,785 rad</small></div>
+<div class="metric"><span>Valor instantani</span><strong id="value">+0,707</strong><small>y = 1 · cos(θ)</small></div>
+</section>
+<section class="stage" aria-label="Fasor i ona sinusoidal sincronitzats"><svg id="diagram" role="img" aria-labelledby="svgTitle svgDesc"></svg><div class="legend"><span><i class="swatch"></i>Fasor de mòdul 1 i sinusoide</span><span><i class="swatch orange"></i>Projecció sobre l’eix real: cos(θ)</span></div></section>
+<section class="controls" aria-label="Control de fase"><div class="control-head"><label for="phase">Angle de fase <span id="phaseLabel">45°</span></label><span>↺ Sentit positiu: antihorari</span></div><input id="phase" type="range" min="0" max="360" step="0.1" value="45" aria-describedby="keyboardHelp"><div class="ticks" aria-hidden="true"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div><div class="buttons" aria-label="Angles de referència"><button type="button" data-angle="0">0°</button><button type="button" data-angle="90">90°</button><button type="button" data-angle="180">180°</button><button type="button" data-angle="270">270°</button><button type="button" data-angle="360">360°</button></div><p id="keyboardHelp">També pots fer servir les fletxes del teclat amb el control de fase seleccionat.</p></section>
+<p class="note"><b>El mòdul és la longitud; la fase és l’angle.</b> La projecció horitzontal sobre l’eix real determina el valor de l’ona: y = cos(θ). La línia discontínua relaciona aquesta projecció amb el punt de l’ona; no representa una mateixa altura en els dos gràfics. L’eix horitzontal recorre un període: θ = ωt, amb fase inicial 0. A 0° i 360° la fletxa coincideix, però el punt és a l’inici i al final del cicle, respectivament.</p><div id="announcement" class="sr-only" aria-live="polite"></div>
+<noscript><p>Activa JavaScript al navegador per utilitzar els controls interactius.</p></noscript>
+</main>
+<script>
+'use strict';
+const svg=document.getElementById('diagram'),slider=document.getElementById('phase');
+const NS='http://www.w3.org/2000/svg';let angle=45,geo={},nodes={},dragId=null,announceTimer;
+function el(tag,attrs={},text){const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;svg.appendChild(n);return n;}
+function line(x1,y1,x2,y2,cls){return el('line',{x1,y1,x2,y2,class:cls});}
+function label(x,y,text,attrs={}){return el('text',{x,y,...attrs},text);}
+function build(){
+const w=svg.clientWidth,stack=w<760;const cx=stack?w/2:190,cy=205,r=stack?Math.min(113,w*.31):125;
+const x0=stack?48:410,x1=w-(stack?35:45),wy=stack?520:205,amp=stack?105:125,h=stack?715:410;
+geo={w,cx,cy,r,x0,x1,wy,amp,stack};svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.replaceChildren();
+el('title',{id:'svgTitle'},'Fasor de mòdul 1 i sinusoide y = cos(θ)');el('desc',{id:'svgDesc'},'La coordenada horitzontal de la punta, la part real del fasor, coincideix amb el valor del punt sobre l’ona cosinus. Controla la fase amb el lliscador situat a sota.');
+const defs=el('defs');defs.innerHTML='<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#175cd3"/></marker>';
+label(stack?24:35,37,'01 · Cercle fasorial',{class:'heading'});label(stack?24:x0,stack?388:37,'02 · Ona cosinus',{class:'heading'});
+line(cx-r-20,cy,cx+r+22,cy,'axis');line(cx,cy-r-22,cx,cy+r+24,'axis');el('circle',{cx,cy,r,fill:'none',stroke:'#b8c9da','stroke-width':2});
+label(cx+r+9,cy-10,'Re');label(cx+12,cy-r-12,'Im');label(cx+r+9,cy+22,'0°');label(cx,cy-r-12,'90°',{'text-anchor':'middle'});label(cx-r-10,cy+23,'180°',{'text-anchor':'end'});label(cx,cy+r+40,'270°',{'text-anchor':'middle'});
+for(const v of[-1,0,1]){const y=wy-v*amp;line(x0,y,x1,y,v===0?'axis':'grid');label(x0-12,y+5,v===1?'+1':String(v),{'text-anchor':'end'});}
+for(let i=0;i<=4;i++){const x=x0+(x1-x0)*i/4;line(x,wy-amp,x,wy+amp,'grid');const anchor=i===0?'start':i===4?'end':'middle';label(x,wy+amp+28,(i*90)+'°',{'text-anchor':anchor});label(x,wy+amp+48,['0','π/2','π','3π/2','2π'][i],{'text-anchor':anchor});}
+label(x0-12,wy-amp-17,'y',{'text-anchor':'end'});label((x0+x1)/2,wy+amp+75,'Fase θ = ωt · un període T',{'text-anchor':'middle'});
+let d='';for(let i=0;i<=360;i++){const x=x0+(x1-x0)*i/360,y=wy-amp*Math.cos(i*Math.PI/180);d+=(i?'L':'M')+x+' '+y+' ';}el('path',{d,class:'wave'});
+nodes.arc=el('path',{fill:'none',stroke:'#175cd3','stroke-width':2});nodes.theta=label(cx+48,cy-13,'θ',{style:'fill:#175cd3;font-size:18px;font-weight:700'});
+nodes.guide=line(x0,wy-amp,x0,wy+amp,'link');nodes.connector=el('path',{class:'link'});nodes.drop=line(cx,cy,cx,cy,'link');nodes.projection=line(cx,cy,cx,cy,'');nodes.projection.setAttribute('stroke','#b84b05');nodes.projection.setAttribute('stroke-width','5');nodes.realPoint=el('circle',{r:6,fill:'#b84b05',stroke:'#fff','stroke-width':2});nodes.arrow=line(cx,cy,cx,cy,'');nodes.arrow.setAttribute('stroke','#175cd3');nodes.arrow.setAttribute('stroke-width','4');nodes.arrow.setAttribute('marker-end','url(#arrow)');
+el('circle',{cx,cy,r:5,fill:'#172d43'});nodes.point=el('circle',{r:7,fill:'#b84b05',stroke:'#fff','stroke-width':2});
+el('circle',{id:'circleHit',cx,cy,r:r+9,fill:'transparent'});nodes.tip=el('circle',{id:'tip',r:20,fill:'transparent',stroke:'none'});
+// The visible tip and its larger transparent touch target share the same position.
+nodes.tipVisible=el('circle',{r:7,fill:'#fff',stroke:'#175cd3','stroke-width':3,'pointer-events':'none'});
+update(false);
+}
+const fmt=(n,d=3)=>new Intl.NumberFormat('ca-ES',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
+function update(announce=true){const {cx,cy,r,x0,x1,wy,amp,stack}=geo,t=angle*Math.PI/180,s=Math.abs(Math.cos(t))<1e-10?0:Math.cos(t),px=cx+r*s,py=cy-r*Math.sin(t),qx=x0+(x1-x0)*angle/360,qy=wy-amp*s;
+for(const n of[nodes.tip,nodes.tipVisible]){n.setAttribute('cx',px);n.setAttribute('cy',py);}nodes.arrow.setAttribute('x2',px);nodes.arrow.setAttribute('y2',py);nodes.point.setAttribute('cx',qx);nodes.point.setAttribute('cy',qy);
+const bridgeY=cy+r+55,bridgeX=stack?geo.w-15:x0-30;
+nodes.connector.setAttribute('d',`M ${px} ${cy} L ${px} ${bridgeY} L ${bridgeX} ${bridgeY} L ${bridgeX} ${qy} L ${qx} ${qy}`);
+nodes.drop.setAttribute('x1',px);nodes.drop.setAttribute('y1',py);nodes.drop.setAttribute('x2',px);nodes.drop.setAttribute('y2',cy);
+nodes.realPoint.setAttribute('cx',px);nodes.realPoint.setAttribute('cy',cy);
+nodes.guide.setAttribute('x1',qx);nodes.guide.setAttribute('x2',qx);nodes.projection.setAttribute('x2',px);
+const a=Math.min(t,2*Math.PI-.00001),ar=35;nodes.arc.setAttribute('d',angle===0?'':`M ${cx+ar} ${cy} A ${ar} ${ar} 0 ${a>Math.PI?1:0} 0 ${cx+ar*Math.cos(a)} ${cy-ar*Math.sin(a)}`);
+const deg=fmt(angle,angle%1===0?0:1)+'°';document.getElementById('degrees').textContent=deg;document.getElementById('phaseLabel').textContent=deg;
+const exact={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',180:'π',225:'5π/4',270:'3π/2',315:'7π/4',360:'2π'};
+document.getElementById('radians').textContent=(exact[angle]?exact[angle]+' rad ≈ ':'')+fmt(t)+' rad';document.getElementById('value').textContent=(s>0?'+':'')+fmt(s);slider.value=angle;slider.setAttribute('aria-valuetext',`${deg}, ${fmt(t)} radians, cosinus ${fmt(s)}`);
+document.querySelectorAll('[data-angle]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.angle)===angle?'true':'false'));
+if(announce){clearTimeout(announceTimer);announceTimer=setTimeout(()=>{document.getElementById('announcement').textContent=`Fase ${deg}. Valor instantani ${fmt(s)}. Mòdul constant 1.`;},180);}}
+function setAngle(v){angle=Math.max(0,Math.min(360,Math.round(v*10)/10));update();}
+slider.addEventListener('input',()=>setAngle(Number(slider.value)));
+document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>setAngle(Number(b.dataset.angle))));
+function fromPointer(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse()),dx=p.x-geo.cx,dy=geo.cy-p.y;if(Math.hypot(dx,dy)<8)return;let deg=Math.atan2(dy,dx)*180/Math.PI;if(deg<0)deg+=360;setAngle(deg);}
+svg.addEventListener('pointerdown',e=>{if(e.target.id!=='tip'&&e.target.id!=='circleHit')return;if(e.button!==0)return;dragId=e.pointerId;svg.setPointerCapture(dragId);fromPointer(e);e.preventDefault();});svg.addEventListener('pointermove',e=>{if(e.pointerId===dragId)fromPointer(e);});
+function endDrag(e){if(e.pointerId!==dragId)return;if(svg.hasPointerCapture(dragId))svg.releasePointerCapture(dragId);dragId=null;}
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);svg.addEventListener('lostpointercapture',()=>{dragId=null;});
+new ResizeObserver(build).observe(svg.parentElement);build();
+</script>
+</body>
+</html>

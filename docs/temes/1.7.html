@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.7 Mesures en circuits de corrent altern | 0962 Sistemes de potència</title><meta name="description" content="Apunts, figures i simuladors: Mesures en circuits de corrent altern.">
+<link rel="icon" href="../fig/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../estil.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="../js/web.js"></script></head>
+<body class="tema" data-up="../"><a class="salta" href="#contingut">Ves al contingut</a>
+<header class="capcalera"><a class="marca" href="../index.html"><b>0962</b> Sistemes de potència</a>
+<nav aria-label="Principal"><a href="../index.html">Quadre</a><a href="../simuladors.html">Simuladors</a><a href="../formulari.html">Formulari</a></nav>
+<button type="button" class="cerca" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Cerca</span></button></header>
+<div class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="tres"><nav class="lateral" aria-label="Temes"><button type="button" class="boto obre-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Tots els temes</button><div class="arbre"><details><summary>Punt de partida</summary><ul><li><a href="0.html" data-tema="0"><b>0</b> Corrent continu</a></li></ul></details><details open><summary>RA1. Paràmetres característics dels sistemes elèctrics</summary><ul><li><a href="1.1.html" data-tema="1.1"><b>1.1</b> Corrent altern</a></li><li><a href="1.2.html" data-tema="1.2"><b>1.2</b> Simbologia elèctrica</a></li><li><a href="1.3.html" data-tema="1.3"><b>1.3</b> Comportament dels receptors en corrent altern</a></li><li><a href="1.4.html" data-tema="1.4"><b>1.4</b> Paràmetres d’un circuit de corrent altern</a></li><li><a href="1.5.html" data-tema="1.5"><b>1.5</b> Distribució a tres i quatre fils</a></li><li><a href="1.6.html" data-tema="1.6"><b>1.6</b> Connexió de receptors trifàsics</a></li><li><a href="1.7.html" data-tema="1.7" aria-current="page"><b>1.7</b> Mesures en circuits de corrent altern</a></li><li><a href="1.8.html" data-tema="1.8"><b>1.8</b> Harmònics: causes i efectes</a></li><li><a href="1.9.html" data-tema="1.9"><b>1.9</b> Càlcul de seccions</a></li><li><a href="1.10.html" data-tema="1.10"><b>1.10</b> Proteccions elèctriques</a></li></ul></details><details><summary>RA2. Funcionament de les màquines elèctriques</summary><ul><li><a href="2.1.html" data-tema="2.1"><b>2.1</b> Classificació de les màquines elèctriques</a></li><li><a href="2.2.html" data-tema="2.2"><b>2.2</b> Elements mecànics i elèctrics</a></li><li><a href="2.3.html" data-tema="2.3"><b>2.3</b> Magnituds elèctriques i mecàniques</a></li><li><a href="2.4.html" data-tema="2.4"><b>2.4</b> Alternador elèctric</a></li><li><a href="2.5.html" data-tema="2.5"><b>2.5</b> Transformador elèctric</a></li><li><a href="2.6.html" data-tema="2.6"><b>2.6</b> Motors elèctrics</a></li><li><a href="2.7.html" data-tema="2.7"><b>2.7</b> Tipus de motors</a></li><li><a href="2.8.html" data-tema="2.8"><b>2.8</b> Criteris de selecció de màquines</a></li><li><a href="2.9.html" data-tema="2.9"><b>2.9</b> Esquemes de connexió</a></li><li><a href="2.10.html" data-tema="2.10"><b>2.10</b> Sistemes d’arrencada</a></li><li><a href="2.11.html" data-tema="2.11"><b>2.11</b> Variació de velocitat</a></li><li><a href="2.12.html" data-tema="2.12"><b>2.12</b> Resum i autoavaluació</a></li></ul></details></div></nav>
+<main id="contingut" data-tema="1.7"><header class="titol"><p class="num">1.7</p><h1>Mesures en circuits de corrent altern</h1></header><article><p>Per caracteritzar un circuit de corrent altern cal mesurar les seves magnituds elèctriques.</p>
+
+
+<p>Entre les magnituds principals es troben:</p>
+
+
+<ul>
+<li>Tensió.</li>
+<li>Intensitat.</li>
+<li>Freqüència.</li>
+<li>Potència (aparent, activa i reactiva).</li>
+<li>Factor de potència.</li>
+</ul>
+
+
+<p>Els aparells de mesura han de connectar-se correctament i seleccionar-se d’acord amb:</p>
+
+
+<ul>
+<li>la magnitud que s’ha de mesurar</li>
+<li>el rang esperat</li>
+<li>el tipus de corrent</li>
+<li>les condicions de seguretat</li>
+</ul>
+
+
+<p>La mesura permet contrastar els valors obtinguts experimentalment amb els valors calculats teòricament.</p>
+
+
+<h2 id="equips-de-mesura">Equips de mesura<a class="ancora" href="#equips-de-mesura" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Els equips de mesura permeten determinar les magnituds elèctriques d’un circuit de corrent altern i observar-ne el comportament. Cada instrument té una funció específica i s’ha d’utilitzar respectant el seu rang de mesura, les connexions indicades i les condicions de seguretat.</p>
+
+
+<figure class="imatge esquema"><button type="button" class="zoom" aria-label="Amplia la figura"><img src="../fig/mesures.svg" width="880" height="560" loading="lazy" alt="Com es connecta cada instrument: voltímetre en paral·lel, amperímetre en sèrie, pinça al voltant d’un sol conductor i wattímetre amb entrada de tensió i de corrent"></button></figure>
+
+<h3 id="multimetre">Multímetre<a class="ancora" href="#multimetre" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>El <strong>multímetre</strong> és un instrument que integra diverses funcions de mesura. Habitualment permet mesurar tensió alterna i contínua, intensitat i resistència. Alguns models també mesuren freqüència i capacitat.</p>
+
+
+<p>Per mesurar una <strong>tensió</strong>, el multímetre es configura en volts de corrent altern, identificats habitualment amb el símbol <strong>V~</strong>, i es connecta <strong>en paral·lel</strong> entre els dos punts del circuit que es volen comparar.</p>
+
+
+<p>Per mesurar una <strong>intensitat</strong>, es configura en amperes de corrent altern, <strong>A~</strong>, i es connecta <strong>en sèrie</strong>, de manera que el corrent que es vol mesurar circuli per l’instrument. Cal utilitzar el born d’entrada corresponent i respectar el corrent màxim admès.</p>
+
+
+<blockquote>
+<p>Un multímetre configurat per mesurar intensitat no s’ha de connectar directament en paral·lel amb una font de tensió, perquè pot provocar un curtcircuit.</p>
+</blockquote>
+
+
+<p>En corrent altern és important distingir els multímetres convencionals dels equips <strong>True RMS</strong>, que mesuren el valor eficaç de formes d’ona no sinusoidals dins dels límits de freqüència i funcionament especificats pel fabricant. Els multímetres convencionals poden donar lectures incorrectes si el senyal està distorsionat.</p>
+
+
+<h3 id="pinca-amperimetrica">Pinça amperimètrica<a class="ancora" href="#pinca-amperimetrica" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>La <strong>pinça amperimètrica</strong> permet mesurar la intensitat sense interrompre el circuit. Detecta el camp magnètic produït pel corrent que circula per un conductor.</p>
+
+
+<p>Per utilitzar-la, cal envoltar <strong>un únic conductor</strong> amb la pinça. Si s’abracen simultàniament el conductor d’anada i el de retorn, els seus camps magnètics es compensen i la lectura pot ser pràcticament nul·la.</p>
+
+
+<p>És especialment útil per mesurar corrents elevats i comprovar el consum de receptors. Cal verificar si el model permet mesurar corrent altern, continu o tots dos.</p>
+
+
+<h3 id="oscilloscopi">Oscil·loscopi<a class="ancora" href="#oscilloscopi" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>L’<strong>oscil·loscopi</strong> representa gràficament l’evolució d’una tensió al llarg del temps. Permet observar:</p>
+
+
+<ul>
+<li>La forma d’ona del senyal.</li>
+<li>El valor màxim i el valor pic a pic.</li>
+<li>El període i la freqüència.</li>
+<li>El desfasament entre dos senyals.</li>
+<li>La presència de distorsions o pertorbacions.</li>
+</ul>
+
+
+<p>La freqüència es pot calcular a partir del període:</p>
+
+
+<p class="formula"><strong>f = 1 / T</strong></p>
+
+
+<p>On <strong>f</strong> és la freqüència, en hertzs, i <strong>T</strong> és el període, en segons.</p>
+
+
+<p>Per a una tensió sinusoidal sense component contínua, el valor eficaç es relaciona amb el valor màxim mitjançant:</p>
+
+
+<p class="formula"><strong>Vef = Vmàx / √2</strong></p>
+
+
+<p>Aquesta relació no s’ha d’aplicar directament a qualsevol forma d’ona.</p>
+
+
+<p>La sonda es connecta entre els punts on es vol mesurar la tensió. En molts oscil·loscopis de banc, la pinça de massa està connectada a terra: per tant, no es pot connectar a qualsevol punt del circuit. En mesures sobre la xarxa elèctrica cal utilitzar sondes i equips adequats, seguint les indicacions del fabricant.</p>
+
+
+<h3 id="frequencimetre">Freqüencímetre<a class="ancora" href="#frequencimetre" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>El <strong>freqüencímetre</strong> mesura la freqüència d’un senyal periòdic i expressa el resultat en <strong>hertzs (Hz)</strong>.</p>
+
+
+<p>Pot ser un instrument independent o una funció integrada en un multímetre, un oscil·loscopi o un analitzador. Cal comprovar que l’amplitud i la freqüència del senyal estiguin dins del rang admès per l’equip.</p>
+
+
+<h3 id="wattimetre-i-analitzador-de-potencia">Wattímetre i analitzador de potència<a class="ancora" href="#wattimetre-i-analitzador-de-potencia" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>El <strong>wattímetre</strong> mesura la <strong>potència activa</strong>, expressada en watts (<strong>W</strong>). Per determinar-la, necessita mesurar simultàniament la tensió i la intensitat del circuit.</p>
+
+
+<p>En un wattímetre amb connexió directa, l’entrada de tensió es connecta <strong>en paral·lel</strong> amb el receptor i l’entrada de corrent, <strong>en sèrie</strong>, respectant l’esquema de connexió de l’instrument.</p>
+
+
+<p>L’<strong>analitzador de potència</strong> ofereix més informació i, segons el model, permet mesurar:</p>
+
+
+<div class="taula"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Unitat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Potència activa, P</td>
+<td>watt (W)</td>
+</tr>
+<tr>
+<td>Potència reactiva, Q</td>
+<td>voltampere reactiu (var)</td>
+</tr>
+<tr>
+<td>Potència aparent, S</td>
+<td>voltampere (VA)</td>
+</tr>
+<tr>
+<td>Factor de potència</td>
+<td>Sense unitat</td>
+</tr>
+<tr>
+<td>Tensió i intensitat eficaces</td>
+<td>volt (V) i ampere (A)</td>
+</tr>
+<tr>
+<td>Freqüència</td>
+<td>hertz (Hz)</td>
+</tr>
+</tbody></table>
+</div>
+<p>En un circuit monofàsic:</p>
+
+
+<p class="formula"><strong>S = Vef · Ief</strong></p>
+
+
+<p class="formula"><strong>Factor de potència = P / S</strong></p>
+
+
+<p>Quan la tensió i la intensitat són sinusoidals:</p>
+
+
+<p class="formula"><strong>P = Vef · Ief · cos φ</strong></p>
+
+
+<p class="formula"><strong>Q = Vef · Ief · sin φ</strong></p>
+
+
+<p>On <strong>φ</strong> és el desfasament entre la tensió i la intensitat. En aquestes condicions, el factor de potència coincideix amb <strong>cos φ</strong>.</p>
+
+
+<h3 id="mesurador-lcr">Mesurador LCR<a class="ancora" href="#mesurador-lcr" aria-label="Enllaç a aquest apartat">#</a></h3>
+<p>El <strong>mesurador LCR</strong> permet determinar la inductància (<strong>L</strong>), la capacitat (<strong>C</strong>) i la resistència (<strong>R</strong>) dels components. Alguns models també mesuren la impedància i l’angle de fase a una freqüència de prova determinada.</p>
+
+
+<p>És útil per comparar els valors reals dels components amb els seus valors nominals i interpretar el comportament del circuit. Les mesures s’han de fer amb el circuit sense alimentació, els condensadors descarregats i, quan sigui necessari, el component desconnectat per evitar la influència d’altres elements.</p>
+
+
+<h2 id="criteris-d-utilitzacio">Criteris d’utilització<a class="ancora" href="#criteris-d-utilitzacio" aria-label="Enllaç a aquest apartat">#</a></h2>
+<p>Abans de fer una mesura, cal:</p>
+
+
+<ol>
+<li>Identificar la magnitud i estimar-ne el valor.</li>
+<li>Seleccionar la funció, els borns i el rang adequats.</li>
+<li>Comprovar l’estat de l’equip, les sondes i els cables.</li>
+<li>Verificar la tensió màxima i la categoria de mesura <strong>CAT</strong> admeses.</li>
+<li>Fer les connexions amb el circuit desconnectat sempre que calgui modificar-lo.</li>
+<li>Anotar el resultat amb la unitat i tenir en compte la precisió de l’instrument.</li>
+</ol>
+
+
+<p>Una mesura correcta depèn tant de l’equip utilitzat com de la manera de connectar-lo i interpretar-ne la lectura.</p>
+
+
+<section class="extern" data-src="https://ddelapaz1.github.io/mesures_alterna/" data-alt="860"><div><h3>Mesures en corrent altern</h3><p>Practica la connexió i la lectura dels instruments.</p></div><p class="accions"><button type="button" class="boto obre">Obre el simulador aquí</button> <a href="https://ddelapaz1.github.io/mesures_alterna/" target="_blank" rel="noopener">Obre’l en una pestanya nova</a></p></section>
+</article><section class="test" id="comprova-t"><h2>Comprova què en saps</h2><fieldset data-ok="4"><legend>1. Abraces amb la pinça el conductor de fase i el de neutre alhora. Què llegeixes?</legend><button type="button" data-i="0" data-r="Una pinça no mesura tensió amb la mordassa.">La tensió del circuit</button><button type="button" data-i="1" data-r="Es compensen del tot, no a mitges.">La meitat del corrent</button><button type="button" data-i="2" data-r="Cal abraçar un sol conductor.">El corrent de fase</button><button type="button" data-i="3" data-r="Els sentits són oposats, no se sumen.">El doble del corrent</button><button type="button" data-i="4" data-r="Els dos camps magnètics es compensen.">Gairebé zero</button><p class="retorn" aria-live="polite"></p></fieldset><fieldset data-ok="1"><legend>2. Com es connecta un amperímetre?</legend><button type="button" data-i="0" data-r="Faria un pont al receptor.">En paral·lel amb el receptor</button><button type="button" data-i="1" data-r="Tot el corrent ha de passar per l’instrument.">En sèrie, amb el circuit interromput</button><button type="button" data-i="2" data-r="Provocaria un defecte a terra.">Entre la fase i la terra</button><button type="button" data-i="3" data-r="Seria un curtcircuit.">En paral·lel amb la font</button><button type="button" data-i="4" data-r="El corrent necessita entrar i sortir.">Amb una sola punta de prova</button><p class="retorn" aria-live="polite"></p></fieldset><fieldset data-ok="4"><legend>3. Vols mesurar el corrent d’un variador de freqüència. Quin instrument és el més adequat?</legend><button type="button" data-i="0" data-r="No mesura corrent.">Un voltímetre en paral·lel</button><button type="button" data-i="1" data-r="Només encerta amb ones sinusoidals.">Una pinça de valor mitjà</button><button type="button" data-i="2" data-r="Serveix per a components sense tensió.">Un mesurador LCR</button><button type="button" data-i="3" data-r="Mesura la freqüència, no el corrent.">Un freqüencímetre portàtil</button><button type="button" data-i="4" data-r="Dona el valor eficaç encara que l’ona estigui deformada.">Una pinça True RMS</button><p class="retorn" aria-live="polite"></p></fieldset><p class="nota" aria-live="polite"></p></section>
+<section class="tanca"><button type="button" class="boto fet" aria-pressed="false">Marca el tema com a fet</button><p>Si el marques, el seu interruptor queda pujat al quadre.</p></section>
+<nav class="veins" aria-label="Tema anterior i següent"><a href="1.6.html" rel="prev"><small>Anterior</small>1.6 Connexió de receptors trifàsics</a><a href="1.8.html" rel="next"><small>Següent</small>1.8 Harmònics: causes i efectes</a></nav></main>
+<nav class="sumari" aria-label="En aquest tema"><p>En aquest tema</p><ol><li><a href="#equips-de-mesura">Equips de mesura</a></li><li><a href="#criteris-d-utilitzacio">Criteris d’utilització</a></li><li><a href="#comprova-t">Comprova què en saps</a></li></ol></nav></div>
+<footer class="peu"><p>Apunts del mòdul 0962 Sistemes de potència, CFGS d’Automatització i robòtica industrial.</p><p>Material didàctic. Cap simulador substitueix la normativa vigent ni les dades del fabricant.</p></footer>
+<dialog class="cercador" aria-label="Cerca als apunts"><form method="dialog"><input type="search" placeholder="Per exemple: neutre, lliscament, THD" aria-label="Text a cercar" autocomplete="off"><button class="boto">Tanca</button></form><ol></ol></dialog>
+<dialog class="visor" aria-label="Imatge ampliada"><form method="dialog"><button class="boto">Tanca</button></form><div></div></dialog>
+</body></html>
