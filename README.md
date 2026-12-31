@@ -35,6 +35,10 @@ Per veure-la abans de publicar: `python3 -m http.server -d docs`.
 
 Un apartat que comença per «Exemple» o «Exercici» surt emmarcat, i el que hi ha sota «Solució» queda plegat.
 
+## Motor 3D (tema 2.2)
+
+La geometria i els materials es generen per codi a `estatics/js/motor3d/model.js`; l’escena i els controls són a `estatics/js/sims/motor3d.js`. `estatics/js/motor3d/three.js` és three.js r180 reduït amb `eines/three-motor3d.js` (l’ordre és al mateix fitxer).
+
 ## Models dels simuladors
 
 Són models didàctics. El motor segueix la fórmula de Kloss amb un terme afegit per al parell d’arrencada; la banda tèrmica del magnetotèrmic està ajustada als punts d’1,13, 1,45 i 2,55 · In de la UNE-EN 60898-1. No substitueixen les corbes del fabricant ni la normativa.

@@ -114,12 +114,12 @@ dialog{border:0;border-radius:5px;padding:1.2rem;color:inherit;box-shadow:0 1rem
 
 /* Motor 3D */
 .mot3{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;font-size:1rem}
-.m-view{position:relative;height:clamp(290px,44vw,490px);background:radial-gradient(ellipse at 42% 42%,#344b60,#101e2c);border-radius:5px;overflow:hidden}
+.m-view{position:relative;height:clamp(290px,44vw,490px);background:radial-gradient(ellipse at 46% 38%,#f7f9f9,#d3dadc 62%,#aeb9bd);border-radius:5px;overflow:hidden}
 .m-view canvas{display:block;width:100%;height:100%;cursor:grab}
 .m-view canvas:active{cursor:grabbing}
-.mot3 .m-state,.mot3 .m-reset{position:absolute;top:.7rem;font-size:.86rem;color:white}
+.mot3 .m-state,.mot3 .m-reset{position:absolute;top:.7rem;font-size:.86rem;color:var(--tinta)}
 .m-state{left:.8rem;padding:.3rem 0;pointer-events:none}
-.mot3 .m-reset{right:.7rem;background:#162d40;border-color:#7893aa;z-index:1}
+.mot3 .m-reset{right:.7rem;background:#ffffffd9;z-index:1}
 .m-tools,.m-slide{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .mot3 :is(button,select){border:1px solid #879799;border-radius:4px;padding:.42rem .65rem;background:white;color:var(--tinta);font:600 .94rem/1.35 var(--text);cursor:pointer;max-width:100%}
 .mot3 button:hover{border-color:var(--u);box-shadow:0 0 0 1px var(--u)}

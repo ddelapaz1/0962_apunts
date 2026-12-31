@@ -1,5 +1,6 @@
-// Motor de Blender, eix X. Les dades de cada malla indiquen el moviment i la secció.
+// Escena i controls del motor 3D. El model es genera a ../motor3d/model.js; les dades de cada grup indiquen el moviment i la secció.
 import * as T from '../motor3d/three.js';
+import { creaMotor, estudi } from '../motor3d/model.js';
 
 const parts = {
   body: ['Carcassa amb aletes', 'Sosté l’estator. Les aletes augmenten la superfície que dissipa calor.'],
@@ -18,10 +19,10 @@ export default async function mount(root) {
   let renderer, model;
   try {
     renderer = new T.WebGLRenderer({antialias:true, alpha:true});
-    model = (await new T.GLTFLoader().loadAsync(new URL('../motor3d/motor.glb', import.meta.url).href)).scene;
+    model = creaMotor();
   } catch {
     renderer?.dispose();
-    root.innerHTML = 'No s’ha pogut obrir el model. Comprova la connexió i el suport WebGL 2. <a href="../img/motor-asincron-parts.webp">Veure la figura del motor</a>';
+    root.innerHTML = 'No s’ha pogut obrir el model. Comprova que el navegador admet WebGL 2. <a href="../img/motor-asincron-parts.webp">Veure la figura del motor</a>';
     return;
   }
   root.innerHTML = `
@@ -30,7 +31,7 @@ export default async function mount(root) {
     <div class="m-tools">
       <button class="m-run">▶ Engega</button>
       <label>Velocitat <select class="m-speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
-      <button class="m-cut" aria-pressed="true">Tall longitudinal</button>
+      <button class="m-cut" aria-pressed="true">Vista en secció</button>
       <button class="m-hide" aria-pressed="false">Amaga la carcassa</button>
     </div>
     <label class="m-slide">Especejament <input type="range" min="0" max="100" value="0"><output>0 %</output></label>
@@ -48,19 +49,24 @@ export default async function mount(root) {
   const controls=new T.OrbitControls(camera,canvas);
   controls.enablePan=false;
   controls.minDistance=2; controls.maxDistance=220;
-  scene.add(model,new T.HemisphereLight(0xffffff,0xadc2e0,1.75));
-  for (const [x,y,z,p] of [[-4,6,5,2.25],[3,2,-4,2],[5,-2,3,.8]]) {
-    const light=new T.DirectionalLight(0xffffff,p);
-    light.position.set(x,y,z); scene.add(light);
-  }
-  const meshes=model.children;
+  // Il·luminació d’estudi: reflexos de caixes de llum, una llum principal amb ombra i una de contra
+  renderer.toneMapping=T.NeutralToneMapping; renderer.toneMappingExposure=1.02;
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+  scene.environment=estudi(renderer); scene.environmentIntensity=.8;
+  const key=new T.DirectionalLight(0xfff8f0,1.9), rim=new T.DirectionalLight(0xdcebff,.9);
+  key.position.set(-5,9,8); rim.position.set(6,4,-7);
+  key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.radius=7; key.shadow.bias=-.0004; key.shadow.normalBias=.012;
+  const terra=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({color:0x1b2a35,opacity:.24}));
+  terra.rotation.x=-Math.PI/2; terra.position.y=-1.735; terra.receiveShadow=true;
+  scene.add(model,key,rim,terra);
+  const groups=model.children;
   let cut=true, hidden=false, running=false, exploded=0, angle=0, selected='', questions=null, score=0, tries=0;
   let zoom=1, base=1, active=true, request=0, last=0;
   const draw=()=>renderer.render(scene,camera);
   controls.addEventListener('change',draw);
   function fit(reset=false) {
     zoom=reset ? 1 : camera.position.length()/base;
-    base=Math.max(4.5+exploded,(6.9+15.2*exploded)/camera.aspect)/.56;
+    base=Math.max(4.5+exploded,(6.9+15.2*exploded)/camera.aspect)/.51;
     if(reset) camera.position.set(-.42,.24,1);
     camera.position.setLength(Math.max(2,Math.min(220,base*zoom)));
     controls.update(); draw();
@@ -74,13 +80,19 @@ export default async function mount(root) {
   new ResizeObserver(resize).observe(view);
   resize();
   function update() {
-    for(const mesh of meshes) {
-      const {part,dx,dz,cut:section,spin}=mesh.userData;
+    for(const mesh of groups) {
+      const {part,dx,dy,cut:section,spin}=mesh.userData;
       mesh.visible=!(section && cut) && !(hidden && ['body','term','guard','cap'].includes(part));
-      mesh.position.set(dx*exploded,dz*exploded,0);
+      mesh.position.set(dx*exploded,dy*exploded,0);
       mesh.rotation.x=angle*spin;
-      mesh.material.emissive.setHex(part===selected ? 0x9a5800 : 0);
+      for(const {material:m} of mesh.children){ // la peça triada s’il·lumina i la resta s’enfosqueix
+        m.userData.color??=m.color.clone();
+        m.color.copy(m.userData.color).multiplyScalar(selected&&part!==selected?.42:1);
+        m.emissive.setHex(0xff9a1f);m.emissiveIntensity=part===selected?.22:0;
+      }
     }
+    const ample=3.4+9*exploded, c=key.shadow.camera; // l’ombra cobreix també la vista especejada
+    if(c.right!==ample){c.left=-ample;c.right=ample;c.top=ample*.75;c.bottom=-ample*.75;c.near=1;c.far=30;c.updateProjectionMatrix();}
     el('state').textContent=exploded ? 'Vista especejada' : running ? 'En marxa' : 'Aturat';
     el('run').textContent=running?'Ⅱ Atura':'▶ Engega';
     el('run').disabled=exploded>0;
@@ -111,7 +123,6 @@ export default async function mount(root) {
     const id=select.value;
     if(['body','guard','term','cap'].includes(id))hidden=false;
     if(['rotor','stator','coil','fan','bearing'].includes(id))cut=true;
-    if(id==='bearing'&&!exploded)hidden=true;
     explain(id);
   };
   slide.oninput=()=>{
@@ -148,7 +159,7 @@ export default async function mount(root) {
     if(!point||Math.hypot(e.clientX-point[0],e.clientY-point[1])>5)return;
     const rect=canvas.getBoundingClientRect();
     ray.setFromCamera(new T.Vector2(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),camera);
-    const id=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0]?.object.userData.part;
+    const id=ray.intersectObjects(groups.filter(m=>m.visible),true)[0]?.object.parent.userData.part;
     if(!questions)return explain(id||'');
     if(!id)return;
     if(id!==questions[0]){tries++;ask('Has triat «'+parts[id][0]+'». Torna-ho a provar.');return}
