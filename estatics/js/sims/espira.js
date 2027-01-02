@@ -1,0 +1,19 @@
+import { C, f, rang, tria, lectures, missatge, controls, dues, el, s, svg, txt, linia, set, fletxa, grafica, anima } from './lib.js';
+/** Bobina rectangular de costat actiu 10 cm i amplada 6 cm. g: angle entre el pla de la bobina i el camp. */
+export function calc(B, I, N, g, col) { const c = Math.cos(g * Math.PI / 180), F = N * B * Math.abs(I) * .1, Tm = F * .06 * Math.sign(I); return { F, Tm, T: col ? Tm * Math.abs(c) : Tm * c, i: Math.sign(I) * (col && c < 0 ? -1 : 1) }; }
+export default function (root) {
+  const v = svg(440, 400, 'Bobina vista de costat entre els pols d’un imant, amb les forces sobre els dos costats'), cx = 220, cy = 200, bl = { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 28, style: 'fill:#fff' };
+  v.append(s('path', { d: 'M110 70A170 170 0 0 0 110 330L150 290A122 122 0 0 1 150 110Z', fill: C.i }), s('path', { d: 'M330 70A170 170 0 0 1 330 330L290 290A122 122 0 0 0 290 110Z', fill: C.u }), txt(75, 210, 'N', bl), txt(365, 210, 'S', bl)); for (const y of [150, 250]) { const a = fletxa(C.pe, { 'stroke-width': 2 }); a.set(124, y, 316, y); v.append(a.node); } v.append(txt(220, 30, 'camp B →', { 'text-anchor': 'middle', 'font-weight': 600, style: `fill:${C.pe}` }));
+  const bar = linia(0, 0, 0, 0, { stroke: '#8c959b', 'stroke-width': 8 }), fs = [fletxa(C.i), fletxa(C.i)], cs = [0, 1].map(() => { const p = s('circle', { r: 5, fill: '#fff' }), x = s('path', { d: 'M-6 -6L6 6M6 -6L-6 6', stroke: '#fff', 'stroke-width': 3 }), g = s('g', {}, s('circle', { r: 15, fill: '#c9782f', stroke: C.tinta, 'stroke-width': 2 }), p, x); return { g, p, x }; }); v.append(bar, ...fs.map(x => x.node), ...cs.map(x => x.g), s('circle', { cx, cy, r: 5, fill: C.tinta }));
+  let esc = 1, g = 30, w = 0; const G = grafica({ w: 640, h: 250, x: [0, 360], y: [-1.1, 1.1], xt: [0, 90, 180, 270, 360], yt: [-1, 0, 1], xl: 'angle de la bobina (°)', yl: 'Parell (N·m)', fy: t => f(t * esc), label: 'Parell segons l’angle de la bobina' }), cor = G.corba({ stroke: C.u }), pt = s('circle', { r: 7, fill: C.i }); G.sobre.append(pt);
+  const B = rang('Inducció, B', 0, 1, .05, .6, x => f(x, 2) + ' T', p), I = rang('Corrent, I', -10, 10, .5, 4, x => f(x) + ' A', p), N = rang('Espires, N', 10, 100, 10, 50, x => f(x, 0), p), K = tria('Col·lector', [['1', 'Amb'], ['0', 'Sense']], '1', p), A = rang('Angle entre la bobina i el camp', 0, 360, 5, 30, x => f(x, 0) + '°', () => { g = A.v % 360; w = 0; p(); }), L = lectures('Força a cada costat', 'Parell màxim', 'Parell ara'), m = missatge();
+  const an = anima(root, dt => { const r = calc(B.v, I.v, N.v, g, K.v === '1'); w += (900 * r.T / (.5 + Math.abs(r.Tm)) - 1.6 * w) * dt; g = (g + w * dt + 360) % 360; A.v = g; p(); });
+  root.append(dues(v, controls(B, I, N, K, A, an.boto)), el('div', { style: 'margin-top:1.25rem' }, G.v), L.node, m.node);
+  function p() {
+    const col = K.v === '1', r = calc(B.v, I.v, N.v, g, col), a = g * Math.PI / 180, X = 78 * Math.cos(a), Y = 78 * Math.sin(a), h = r.F ? 22 + Math.min(60, r.F * 2) : 0; set(bar, { x1: cx - X, y1: cy + Y, x2: cx + X, y2: cy - Y });
+    [1, -1].forEach((k, j) => { const x = cx + k * X, y = cy - k * Y, i = r.i * k; cs[j].g.setAttribute('transform', `translate(${x} ${y})`); cs[j].p.style.display = i > 0 ? '' : 'none'; cs[j].x.style.display = i < 0 ? '' : 'none'; fs[j].set(x, y, x, y - i * h); });
+    const t = Math.abs(r.Tm), e = [.5, 1, 2, 4, 6].find(z => z >= t - 1e-9) ?? 6; if (e !== esc) { esc = e; } G.eixos(); cor.d(z => calc(B.v, I.v, N.v, z, col).T / esc, 360); set(pt, { cx: G.X(g), cy: G.Y(r.T / esc) });
+    L.set(f(r.F) + ' N', f(t, 2) + ' N·m', f(r.T, 2) + ' N·m');
+    m.set(!r.F ? 'Sense camp o sense corrent no hi ha força.' : col ? 'El col·lector inverteix el corrent cada mitja volta: el parell manté el sentit i la bobina gira.' : 'Sense col·lector el parell canvia de signe cada mitja volta: la bobina oscil·la i s’atura perpendicular al camp.');
+  } p();
+}

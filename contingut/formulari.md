@@ -65,7 +65,11 @@ Fórmules del RA1 i del RA2. Les de trifàsica valen per a sistemes equilibrats 
 | Concepte | Fórmula i condicions |
 | --- | --- |
 | Força magnetomotriu | $\mathcal F=NI$ |
+| Flux magnètic | $\Phi=BS\cos\theta$, amb $B$ uniforme |
 | Inducció electromagnètica | $e=-N\,d\Phi/dt$ |
+| Tensió en un conductor que es mou | $e=B\ell v$, tot perpendicular |
+| Força sobre un conductor | $F=BI\ell\sin\alpha$ |
+| Parell d’una bobina en un camp | $T=NBI\ell d\sin\theta$ |
 | Conversió rpm a rad/s | $\omega_m=2\pi n/60$ |
 | Potència mecànica útil | $P_u=T_u\omega_m$ |
 | Parell útil | $T_u\approx9550P_u(\mathrm{kW})/n(\mathrm{rpm})$ |

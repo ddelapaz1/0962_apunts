@@ -6,7 +6,7 @@ export const blocs = [
     ['1.4', 'Paràmetres d’un circuit de corrent altern'], ['1.5', 'Distribució a tres i quatre fils'], ['1.6', 'Connexió de receptors trifàsics'],
     ['1.7', 'Mesures en circuits de corrent altern'], ['1.8', 'Harmònics: causes i efectes'], ['1.9', 'Càlcul de seccions'], ['1.10', 'Proteccions elèctriques']] },
   { id: '2', nom: 'Funcionament de les màquines elèctriques', temes: [
-    ['2.1', 'Classificació de les màquines elèctriques'], ['2.2', 'Elements mecànics i elèctrics'], ['2.3', 'Magnituds elèctriques i mecàniques'],
+    ['2.0', 'Fonaments d’electromagnetisme'], ['2.1', 'Classificació de les màquines elèctriques'], ['2.2', 'Elements mecànics i elèctrics'], ['2.3', 'Magnituds elèctriques i mecàniques'],
     ['2.4', 'Alternador elèctric'], ['2.5', 'Transformador elèctric'], ['2.6', 'Motors elèctrics'], ['2.7', 'Tipus de motors'],
     ['2.8', 'Criteris de selecció de màquines'], ['2.9', 'Esquemes de connexió'], ['2.10', 'Sistemes d’arrencada'], ['2.11', 'Variació de velocitat'], ['2.12', 'Resum i autoavaluació']] },
 ];
@@ -26,6 +26,8 @@ export const sims = {
   borns: ['Caixa de borns: estrella o triangle', 'Posa els ponts segons la placa del motor i la tensió de la xarxa.', '1.6'],
   corbes: ['Corbes B, C i D', 'Tria calibre i corba, puja el corrent i mira quan dispara el magnetotèrmic.', '1.10'],
   defecte: ['Defecte a terra en un esquema TT', 'Provoca un defecte, varia les terres i comprova si el diferencial protegeix.', '1.10'],
+  induccio: ['Imant i bobina', 'Mou un imant davant d’una bobina i mira quan s’hi indueix tensió i en quin sentit.', '2.0'],
+  espira: ['Espira dins d’un camp', 'Canvia el camp, el corrent i l’angle, i prova què passa amb col·lector i sense.', '2.0'],
   camp: ['Camp giratori', 'Tres corrents desfasats 120° creen un camp que gira. Inverteix dues fases o canvia els pols.', '2.3'],
   trafo: ['Transformador', 'Ajusta les espires i la càrrega i segueix tensions, corrents i rendiment.', '2.5'],
   motor3d: ['Motor asíncron trifàsic en 3D', 'Gira el model, separa les peces i observa què es mou quan el motor funciona.', '2.2'],

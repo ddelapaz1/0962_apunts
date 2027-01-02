@@ -1,0 +1,25 @@
+import { C, f, rang, tria, lectures, missatge, dues, controls, s, svg, txt, linia, set, fletxa, anima } from './lib.js';
+/** Imant davant d’una bobina. Flux d’un dipol a l’eix d’una espira: Φ = Φ0/(1+(d/a)²)^1,5, amb Φ0 = 2 mWb i a = 5 cm. d en metres. */
+export const flux = d => 2e-3 / (1 + (d / .05) ** 2) ** 1.5;
+export function calc(fi, N, fr, pol) { const d = .08 + .06 * Math.cos(fi), v = -.06 * Math.sin(fi) * 2 * Math.PI * fr, k = 1 + (d / .05) ** 2, dF = -3 * 2e-3 * d / .0025 / k ** 2.5; return { d, v, F: pol * flux(d), e: -N * pol * dF * v }; }
+export default function (root) {
+  const v = svg(640, 470, 'Imant que s’acosta i s’allunya d’una bobina, amb el flux i la tensió induïda'), im = s('g'), co = s('g'), mv = fletxa(C.tinta), ag = linia(560, 120, 560, 82, { stroke: C.i, 'stroke-width': 3 });
+  const cN = s('rect', { x: 62, y: 72, width: 62, height: 46, stroke: C.tinta, 'stroke-width': 2 }), cS = s('rect', { x: 0, y: 72, width: 62, height: 46, stroke: C.tinta, 'stroke-width': 2 }), bl = { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 22, style: 'fill:#fff' }, tN = txt(93, 103, '', bl), tS = txt(31, 103, '', bl); im.append(cS, cN, tS, tN);
+  v.append(s('rect', { x: 330, y: 58, width: 130, height: 74, fill: '#eef1f0', stroke: '#8c959b', 'stroke-width': 2 }), co, im, mv.node);
+  const tors = [0, 1, 2, 3, 4, 5].map(i => { const a = fletxa('#fff', { 'stroke-width': 2 }); co.append(linia(342 + i * 21, 50, 342 + i * 21, 140, { stroke: '#c9782f', 'stroke-width': 10, 'stroke-linecap': 'round' }), a.node); return a; });
+  const eti = { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 22 }, p1 = txt(316, 103, '', eti), p2 = txt(476, 103, '', eti); v.append(p1, p2, s('path', { d: 'M342 144V176H560V146M447 144V160H590V130', fill: 'none', stroke: '#c9782f', 'stroke-width': 3 }), s('circle', { cx: 560, cy: 105, r: 42, fill: '#fff8d9', stroke: C.tinta, 'stroke-width': 2 }), ...[-45, 0, 45].map(g => linia(560, 72, 560, 66, { transform: `rotate(${g} 560 120)` })), ag, txt(560, 140, 'V', { 'text-anchor': 'middle', 'font-weight': 700 }));
+  const gr = (y, t, c) => { const p = s('path', { fill: 'none', stroke: c, 'stroke-width': 3 }), b = s('circle', { r: 6, fill: c }); v.append(linia(60, y, 625, y, { stroke: C.linia }), txt(60, y - 54, t, { 'font-weight': 600, style: `fill:${c}` }), p, b); return { set(fn, fi) { let d = ''; for (let i = 0; i <= 180; i++) d += (i ? 'L' : 'M') + (60 + i * 565 / 180).toFixed(1) + ' ' + (y - fn(i * Math.PI / 90)).toFixed(1); p.setAttribute('d', d); set(b, { cx: 60 + fi / 2 / Math.PI * 565, cy: y - fn(fi) }); } }; };
+  const cur = linia(0, 200, 0, 462, { stroke: C.linia }); v.append(cur); const gF = gr(262, 'Flux Φ', C.pe), gE = gr(400, 'Tensió induïda e', C.i);
+  let fi = .9; const N = rang('Espires de la bobina', 50, 500, 10, 300, x => f(x, 0), p), F = rang('Anades i tornades per segon', .2, 1, .1, .5, x => f(x), p), P = tria('Pol que mira la bobina', [['1', 'Nord'], ['-1', 'Sud']], '1', p), M = tria('Imant', [['1', 'Es mou'], ['0', 'Quiet']], '1', p), A = rang('Moment del moviment', 0, 360, 5, 50, x => f(x, 0) + '°', () => { fi = A.v * Math.PI / 180; p(); }), L = lectures('Distància', 'Flux per espira', 'Tensió induïda'), m = missatge();
+  const an = anima(root, dt => { if (M.v === '0') return; fi = (fi + dt * 2 * Math.PI * F.v) % (2 * Math.PI); A.v = fi * 180 / Math.PI; p(); });
+  root.append(dues(v, controls(N, F, P, M, A, an.boto)), L.node, m.node);
+  function p() {
+    const k = +P.v, q = +M.v, r = calc(fi, N.v, F.v * q, k), x = 158 - (r.d - .02) / .12 * 145; im.setAttribute('transform', `translate(${x} 0)`); set(cN, { fill: k > 0 ? C.i : C.u }); set(cS, { fill: k > 0 ? C.u : C.i }); tN.textContent = k > 0 ? 'N' : 'S'; tS.textContent = k > 0 ? 'S' : 'N';
+    const w = q ? Math.sign(r.v) * -1 : 0; if (Math.abs(r.v) < .004 || !w) mv.node.style.display = 'none'; else mv.set(x + 62 - w * 35, 50, x + 62 + w * 35, 50);
+    const viu = Math.abs(r.e) > .02; tors.forEach((a, i) => { const X = 342 + i * 21; if (!viu) a.node.style.display = 'none'; else r.e < 0 ? a.set(X, 112, X, 78) : a.set(X, 78, X, 112); }); p1.textContent = viu ? (r.e < 0 ? 'N' : 'S') : ''; p2.textContent = viu ? (r.e < 0 ? 'S' : 'N') : ''; p1.style.fill = r.e < 0 ? C.i : C.u; p2.style.fill = r.e < 0 ? C.u : C.i;
+    ag.setAttribute('transform', `rotate(${Math.max(-55, Math.min(55, r.e * 18))} 560 120)`); const X = 60 + fi / 2 / Math.PI * 565; set(cur, { x1: X, x2: X });
+    gF.set(a => 48 * (q ? calc(a, 1, 1, k).F : r.F) / 2e-3, fi); gE.set(a => q ? 52 * calc(a, N.v, F.v, k).e / 4 : 0, fi);
+    L.set(f(r.d * 100) + ' cm', f(r.F * 1000, 2) + ' mWb', f(r.e, 2) + ' V');
+    m.set(!q ? 'L’imant està quiet: hi ha flux, però no varia. La tensió induïda és zero.' : Math.abs(r.v) < .02 * F.v ? 'L’imant canvia de sentit: en aquest instant el flux no varia i la tensió passa per zero.' : w > 0 ? 'L’imant s’acosta: el flux creix i la bobina hi oposa el mateix pol, el repel.' : 'L’imant s’allunya: el flux decreix i la bobina hi presenta el pol contrari, l’atreu.');
+  } p();
+}
